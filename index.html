@@ -1,0 +1,3992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoVault — Multi-Brand Dealer Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #0A0C0F;
+      --surface: #111418;
+      --card: #161B22;
+      --border: #21262D;
+      --border2: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --subtle: #484F58;
+      --accent: #F0883E;
+      --accent2: #58A6FF;
+      --green: #3FB950;
+      --red: #F85149;
+      --amber: #D29922;
+      --violet: #BC8CFF;
+      --pink: #FF7B72;
+      --ford: #003087;
+      --toyota: #EB0A1E;
+      --bmw: #1C69D3;
+      --mercedes: #00ADEF;
+      --honda: #CC0000;
+      --tesla: #CC0000;
+      --audi: #C00;
+      --chevrolet: #D4AF37;
+      --hyundai: #002C5F;
+      --nissan: #C3002F;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 3px
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      min-height: 100vh
+    }
+
+    .page.active {
+      display: block
+    }
+
+    /* ═══════════════════════════
+   AUTH PAGES
+═══════════════════════════ */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      background: var(--bg);
+    }
+
+    .auth-left {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0D1117 0%, #161B22 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 64px;
+    }
+
+    .auth-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 400px at 20% 30%, rgba(240, 136, 62, .06) 0%, transparent 60%),
+        radial-gradient(ellipse 500px 400px at 80% 70%, rgba(88, 166, 255, .05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .auth-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: white;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--text)
+    }
+
+    .brand-name span {
+      color: var(--accent)
+    }
+
+    .auth-tagline {
+      position: relative;
+      z-index: 2
+    }
+
+    .auth-tagline h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .auth-tagline h1 em {
+      color: var(--accent);
+      font-style: normal
+    }
+
+    .auth-tagline p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 400px
+    }
+
+    .brand-showcase {
+      position: relative;
+      z-index: 2
+    }
+
+    .brand-showcase p {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 14px
+    }
+
+    .brand-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .b-logo {
+      padding: 6px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      transition: all .2s;
+      cursor: default;
+    }
+
+    .b-logo:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    /* RIGHT PANEL */
+    .auth-right {
+      width: 520px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 56px;
+      overflow-y: auto;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      background: var(--card)
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 9px;
+      text-align: center;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--muted);
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: white
+    }
+
+    .auth-form-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--text);
+      margin-bottom: 6px
+    }
+
+    .auth-form-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px
+    }
+
+    .auth-error {
+      background: rgba(248, 81, 73, .1);
+      border: 1px solid rgba(248, 81, 73, .3);
+      border-left: 3px solid var(--red);
+      border-radius: 6px;
+      padding: 11px 14px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .auth-error.show {
+      display: block
+    }
+
+    .auth-success {
+      background: rgba(63, 185, 80, .1);
+      border: 1px solid rgba(63, 185, 80, .3);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
+      padding: 11px 14px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .auth-success.show {
+      display: block
+    }
+
+    .fgroup {
+      margin-bottom: 18px
+    }
+
+    .fgroup label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px
+    }
+
+    .fgroup input,
+    .fgroup select {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: all .2s;
+    }
+
+    .fgroup input:focus,
+    .fgroup select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(240, 136, 62, .15)
+    }
+
+    .fgroup input::placeholder {
+      color: var(--subtle)
+    }
+
+    .fgroup select option {
+      background: var(--card)
+    }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .btn-auth {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 4px;
+    }
+
+    .btn-auth:hover {
+      background: #e07e2e;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(240, 136, 62, .25)
+    }
+
+    .auth-divider {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12px;
+      margin: 20px 0;
+      position: relative
+    }
+
+    .auth-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .auth-divider span {
+      background: var(--surface);
+      padding: 0 12px;
+      position: relative
+    }
+
+    .auth-switch {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px
+    }
+
+    .auth-switch a {
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .auth-switch a:hover {
+      text-decoration: underline
+    }
+
+    /* ═══════════════════════════
+   APP SHELL
+═══════════════════════════ */
+    #page-app {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh
+    }
+
+    #page-app.active {
+      display: flex
+    }
+
+    /* TOPBAR */
+    .topbar {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .topbar-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: white
+    }
+
+    .topbar-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text)
+    }
+
+    .topbar-name span {
+      color: var(--accent)
+    }
+
+    .sep {
+      width: 1px;
+      height: 24px;
+      background: var(--border)
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 2px
+    }
+
+    .ntab {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .15s;
+      border: none;
+      background: none;
+    }
+
+    .ntab:hover,
+    .ntab.active {
+      background: var(--card);
+      color: var(--text)
+    }
+
+    .ntab.active {
+      color: var(--accent)
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px 5px 5px;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .user-info {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .btn-logout {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .btn-logout:hover {
+      border-color: var(--red);
+      color: var(--red)
+    }
+
+    /* CONTENT */
+    .content {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 1500px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeUp .35s ease
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* PAGE HEADER */
+    .ph {
+      margin-bottom: 24px
+    }
+
+    .ph h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--text);
+      margin-bottom: 4px
+    }
+
+    .ph p {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .card-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .card-head h3 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .card-body {
+      padding: 20px
+    }
+
+    /* STAT CARDS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px
+    }
+
+    .scard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scard::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px
+    }
+
+    .scard.c1::after {
+      background: var(--accent)
+    }
+
+    .scard.c2::after {
+      background: var(--accent2)
+    }
+
+    .scard.c3::after {
+      background: var(--amber)
+    }
+
+    .scard.c4::after {
+      background: var(--violet)
+    }
+
+    .scard.c5::after {
+      background: var(--green)
+    }
+
+    .slabel {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    .sval {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 3px
+    }
+
+    .scard.c1 .sval {
+      color: var(--accent)
+    }
+
+    .scard.c2 .sval {
+      color: var(--accent2)
+    }
+
+    .scard.c3 .sval {
+      color: var(--amber)
+    }
+
+    .scard.c4 .sval {
+      color: var(--violet)
+    }
+
+    .scard.c5 .sval {
+      color: var(--green)
+    }
+
+    .ssub {
+      font-size: 11px;
+      color: var(--subtle)
+    }
+
+    /* TABLE */
+    .tbl-wrap {
+      overflow-x: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      background: var(--surface);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .1s
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, .02)
+    }
+
+    tbody tr:last-child {
+      border-bottom: none
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      font-size: 13px;
+      vertical-align: middle
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      white-space: nowrap
+    }
+
+    .b-ordered {
+      background: rgba(188, 140, 255, .15);
+      color: var(--violet);
+      border: 1px solid rgba(188, 140, 255, .3)
+    }
+
+    .b-scheduled {
+      background: rgba(210, 153, 34, .15);
+      color: var(--amber);
+      border: 1px solid rgba(210, 153, 34, .3)
+    }
+
+    .b-production {
+      background: rgba(88, 166, 255, .15);
+      color: var(--accent2);
+      border: 1px solid rgba(88, 166, 255, .3)
+    }
+
+    .b-transit {
+      background: rgba(240, 136, 62, .15);
+      color: var(--accent);
+      border: 1px solid rgba(240, 136, 62, .3)
+    }
+
+    .b-dealer {
+      background: rgba(63, 185, 80, .15);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, .3)
+    }
+
+    .b-delivered {
+      background: rgba(139, 148, 158, .15);
+      color: var(--muted);
+      border: 1px solid rgba(139, 148, 158, .3)
+    }
+
+    /* COMPANY BADGE */
+    .co-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+      border: none;
+      white-space: nowrap
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white
+    }
+
+    .btn-primary:hover {
+      background: #e07e2e
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent2);
+      border: 1px solid var(--border2)
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent2);
+      background: rgba(88, 166, 255, .08)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border)
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border2)
+    }
+
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 11px
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: white
+    }
+
+    .btn-success:hover {
+      background: #2da842
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid rgba(248, 81, 73, .3)
+    }
+
+    .btn-danger:hover {
+      background: rgba(248, 81, 73, .1)
+    }
+
+    /* SEARCH */
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .vin-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end
+    }
+
+    .ord-field {
+      flex: 1
+    }
+
+    .ord-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: block
+    }
+
+    .ord-inp {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      letter-spacing: 3px;
+      color: var(--text);
+      outline: none;
+      transition: all .2s;
+    }
+
+    .ord-inp:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(240, 136, 62, .1)
+    }
+
+    .ord-inp::placeholder {
+      color: var(--subtle);
+      letter-spacing: 1px;
+      font-size: 13px
+    }
+
+    /* RESULT CARD */
+    .res-hero {
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(135deg, #0D1117 0%, #161B22 100%);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 28px 28px 22px;
+    }
+
+    .res-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .res-sec {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border)
+    }
+
+    .res-sec:last-child {
+      border-right: none
+    }
+
+    .res-sec-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 12px
+    }
+
+    .frow2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04)
+    }
+
+    .frow2:last-child {
+      border-bottom: none
+    }
+
+    .frow2 .fk {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .frow2 .fv {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      max-width: 55%
+    }
+
+    /* PROGRESS */
+    .prog-track {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      padding: 0 12px
+    }
+
+    .prog-track::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: var(--border2)
+    }
+
+    .pstep {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .pdot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border2);
+      background: var(--bg);
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      transition: all .3s;
+    }
+
+    .pdot.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: white
+    }
+
+    .pdot.curr {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 0 12px rgba(240, 136, 62, .4)
+    }
+
+    .plabel {
+      font-size: 8px;
+      letter-spacing: .3px;
+      color: var(--subtle);
+      text-align: center;
+      text-transform: uppercase
+    }
+
+    .pline {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 100%;
+      height: 1px;
+      z-index: 0
+    }
+
+    .pline.done {
+      background: var(--green)
+    }
+
+    /* ── PHASE CARDS (Streamlit-style) ── */
+    .ph-cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0
+    }
+
+    .ph-card2 {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      gap: 14px;
+      transition: background .15s;
+    }
+
+    .ph-card2:last-child {
+      border-bottom: none
+    }
+
+    .ph-card2:hover {
+      background: rgba(255, 255, 255, .015)
+    }
+
+    .ph-card2.completed {
+      border-left: 3px solid var(--green)
+    }
+
+    .ph-card2.inprogress {
+      border-left: 3px solid var(--accent);
+      background: rgba(240, 136, 62, .03)
+    }
+
+    .ph-card2.stale {
+      border-left: 3px solid var(--red) !important;
+      background: rgba(248, 81, 73, .04) !important
+    }
+
+    .ph-card2.waiting {
+      border-left: 3px solid var(--border2);
+      opacity: .7
+    }
+
+    .ph-icon {
+      font-size: 20px;
+      width: 28px;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .ph-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .ph-head-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap
+    }
+
+    .ph-num {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--subtle)
+    }
+
+    .ph-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .ph-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .ph-dates {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .ph-milestones {
+      margin-top: 10px;
+    }
+
+    .ph-ev-milestone {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ph-ev-milestone:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .ph-ev-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ph-date-item {
+      font-size: 11px
+    }
+
+    .ph-date-label {
+      color: var(--muted);
+      margin-right: 4px
+    }
+
+    .ph-date-val {
+      font-weight: 600
+    }
+
+    .ph-date-val.actual {
+      color: var(--green)
+    }
+
+    .ph-date-val.projected {
+      color: var(--accent2)
+    }
+
+    .ph-date-val.overdue {
+      color: var(--red);
+      animation: blink-red 2s infinite
+    }
+
+    @keyframes blink-red {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .5
+      }
+    }
+
+    .ph-badge {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .ph-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ph-pill.done {
+      background: rgba(63, 185, 80, .15);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, .3)
+    }
+
+    .ph-pill.prog {
+      background: rgba(240, 136, 62, .15);
+      color: var(--accent);
+      border: 1px solid rgba(240, 136, 62, .3)
+    }
+
+    .ph-pill.wait {
+      background: rgba(72, 79, 88, .15);
+      color: var(--muted);
+      border: 1px solid rgba(72, 79, 88, .3)
+    }
+
+    .ph-pill.overdue {
+      background: rgba(248, 81, 73, .15);
+      color: var(--red);
+      border: 1px solid rgba(248, 81, 73, .4)
+    }
+
+    .ph-event-name {
+      font-size: 9px;
+      color: var(--subtle);
+      letter-spacing: .5px;
+      text-align: right
+    }
+
+    .stale-heal-btn {
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: rgba(248, 81, 73, .1);
+      border: 1px solid rgba(248, 81, 73, .4);
+      color: var(--red);
+      font-weight: 600;
+      transition: all .15s;
+    }
+
+    .stale-heal-btn:hover {
+      background: rgba(248, 81, 73, .2)
+    }
+
+    /* QUICK ORD-s */
+    .qvins {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px
+    }
+
+    .qvin {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: left;
+    }
+
+    .qvin:hover {
+      border-color: var(--accent);
+      background: rgba(240, 136, 62, .05);
+      transform: translateY(-1px)
+    }
+
+    .qvin code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .qvin .qvin-label {
+      font-size: 11px;
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px
+    }
+
+    .qvin .qvin-co {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    /* INVENTORY FILTERS */
+    .inv-head {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .filter {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      transition: all .15s;
+    }
+
+    .filter.active,
+    .filter:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(240, 136, 62, .08)
+    }
+
+    .search-filter {
+      margin-left: auto;
+      padding: 7px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+      width: 200px;
+    }
+
+    .search-filter:focus {
+      border-color: var(--accent)
+    }
+
+    .search-filter::placeholder {
+      color: var(--subtle)
+    }
+
+    /* ORDER FORM */
+    .order-form {
+      max-width: 820px
+    }
+
+    .fsec {
+      margin-bottom: 24px
+    }
+
+    .fsec-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(240, 136, 62, .2);
+    }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .fgrid.g3 {
+      grid-template-columns: 1fr 1fr 1fr
+    }
+
+    .fg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .fg.full {
+      grid-column: 1/-1
+    }
+
+    .fg label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: all .2s;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(240, 136, 62, .12)
+    }
+
+    .fg select option {
+      background: var(--bg)
+    }
+
+    .fg textarea {
+      resize: vertical;
+      min-height: 70px
+    }
+
+    .order-summary {
+      background: rgba(88, 166, 255, .05);
+      border: 1px solid rgba(88, 166, 255, .2);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .osum-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 10px
+    }
+
+    .orow {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .04)
+    }
+
+    .orow:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      padding-top: 10px
+    }
+
+    .order-success {
+      display: none;
+      text-align: center;
+      padding: 48px 24px
+    }
+
+    .order-success.show {
+      display: block
+    }
+
+    .suc-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 18px;
+      animation: pop .4s cubic-bezier(.175, .885, .32, 1.275)
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .suc-oid {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      color: var(--accent);
+      background: rgba(240, 136, 62, .1);
+      border: 1px solid rgba(240, 136, 62, .3);
+      border-radius: 8px;
+      padding: 10px 24px;
+      display: inline-block;
+      margin: 14px 0;
+      letter-spacing: 2px
+    }
+
+    /* DETAIL PANEL */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .7);
+      z-index: 500;
+      align-items: flex-start;
+      justify-content: flex-end;
+      backdrop-filter: blur(4px)
+    }
+
+    .overlay.open {
+      display: flex
+    }
+
+    .dpanel {
+      width: 520px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      animation: slIn .3s ease
+    }
+
+    @keyframes slIn {
+      from {
+        transform: translateX(100%)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .dp-hero {
+      background: linear-gradient(135deg, #0D1117, #161B22);
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative
+    }
+
+    .dp-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s
+    }
+
+    .dp-close:hover {
+      background: var(--red);
+      color: white;
+      border-color: var(--red)
+    }
+
+    .dp-body {
+      padding: 20px
+    }
+
+    .dp-sec {
+      margin-bottom: 18px
+    }
+
+    .dp-sec-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px
+    }
+
+    .dp-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      font-size: 12px
+    }
+
+    .dp-row:last-child {
+      border-bottom: none
+    }
+
+    .dp-row .k {
+      color: var(--muted)
+    }
+
+    .dp-row .v {
+      font-weight: 600;
+      text-align: right;
+      color: var(--text)
+    }
+
+    .opts-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .otag {
+      background: rgba(88, 166, 255, .1);
+      color: var(--accent2);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid rgba(88, 166, 255, .2)
+    }
+
+    /* PROGRESS BAR */
+    .pbar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden
+    }
+
+    .pfill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .8s ease
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--subtle);
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+      letter-spacing: .5px
+    }
+
+    @media(max-width:960px) {
+      .auth-left {
+        display: none
+      }
+
+      .auth-right {
+        width: 100%;
+        padding: 40px 28px
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .res-grid {
+        grid-template-columns: 1fr
+      }
+
+      .qvins {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .fgrid {
+        grid-template-columns: 1fr
+      }
+
+      .fgrid.g3 {
+        grid-template-columns: 1fr
+      }
+
+      .dpanel {
+        width: 100%
+      }
+    }
+
+    /* ═══════════════════════════════
+   CRAWLER / MACHINE-READABLE
+═══════════════════════════════ */
+    .crawler-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid rgba(88, 166, 255, .3);
+      background: rgba(88, 166, 255, .08);
+      color: var(--accent2);
+      vertical-align: middle;
+      margin-left: 6px
+    }
+
+    .crawl-indicator {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .4);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .3s;
+      pointer-events: none
+    }
+
+    .crawl-indicator.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .crawl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse2 1.2s infinite
+    }
+
+    .crawl-dot.scanning {
+      background: var(--accent)
+    }
+
+    @keyframes pulse2 {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8)
+      }
+    }
+
+    .cr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .cr-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px
+    }
+
+    .cr-card-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .st-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--border);
+      margin-bottom: 6px
+    }
+
+    .st-dot2 {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .st-dot2.done {
+      background: var(--green)
+    }
+
+    .st-dot2.curr {
+      background: var(--accent);
+      animation: pulse2 1.2s infinite
+    }
+
+    .st-dot2.wait {
+      background: var(--border2)
+    }
+
+    .cr-log {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      height: 230px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .cr-log .li {
+      color: var(--accent2)
+    }
+
+    .cr-log .lo {
+      color: var(--green)
+    }
+
+    .cr-log .lw {
+      color: #f59e0b
+    }
+
+    .cr-log .le {
+      color: var(--red)
+    }
+
+    .cr-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04)
+    }
+
+    .cr-field:last-child {
+      border-bottom: none
+    }
+
+    .cf-k {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .cf-v {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      max-width: 60%
+    }
+
+    .cf-v code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--accent2);
+      background: rgba(88, 166, 255, .08);
+      padding: 2px 6px;
+      border-radius: 4px
+    }
+
+    .conf-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 4px
+    }
+
+    .conf-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width .6s ease
+    }
+
+    .ch {
+      background: var(--green)
+    }
+
+    .cm {
+      background: #f59e0b
+    }
+
+    .cl-c {
+      background: var(--red)
+    }
+
+    .batch-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px
+    }
+
+    .batch-tbl th {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 9px 12px;
+      text-align: left;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .batch-tbl td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle
+    }
+
+    .batch-tbl tr:last-child td {
+      border-bottom: none
+    }
+
+    .batch-tbl tr:hover td {
+      background: rgba(255, 255, 255, .02)
+    }
+
+    .cr-run-btn {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap
+    }
+  </style>
+  <!-- CRAWLER META — machine-readable -->
+  <meta name="autovault:version" content="2.0">
+  <meta name="autovault:portal" content="AutoVault Multi-Brand Dealer Portal">
+  <meta name="autovault:ords" id="meta-ords" content="">
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════
+     SIGN UP PAGE
+══════════════════════════════════════ -->
+  <div id="page-signup" class="page active">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <div class="auth-grid-bg"></div>
+        <div class="brand-logo">
+          <div class="brand-icon">AV</div>
+          <div class="brand-name">Auto<span>Vault</span></div>
+        </div>
+        <div class="auth-tagline">
+          <h1>One Portal,<br><em>Every Brand.</em></h1>
+          <p>The multi-brand dealer management platform for modern automotive professionals. Track orders, manage
+            inventory, and place new orders across all major manufacturers from a single dashboard.</p>
+        </div>
+        <div class="brand-showcase">
+          <p>Supported Brands</p>
+          <div class="brand-logos" id="brand-logos-left"></div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <div class="auth-tab" onclick="switchToLogin()">Sign In</div>
+          <div class="auth-tab active">Create Account</div>
+        </div>
+        <div class="auth-form-title">Create your account</div>
+        <div class="auth-form-sub">Join AutoVault and manage your dealer operations</div>
+        <div id="signup-error" class="auth-error"></div>
+        <div id="signup-success" class="auth-success">Account created! Redirecting to sign in...</div>
+        <div class="frow">
+          <div class="fgroup"><label>First Name</label><input type="text" id="su-fname" placeholder="John"></div>
+          <div class="fgroup"><label>Last Name</label><input type="text" id="su-lname" placeholder="Smith"></div>
+        </div>
+        <div class="fgroup"><label>Email Address</label><input type="email" id="su-email"
+            placeholder="john@dealership.com"></div>
+        <div class="fgroup"><label>Username</label><input type="text" id="su-username" placeholder="johnsmith_dealer"
+            autocomplete="username"></div>
+        <div class="frow">
+          <div class="fgroup"><label>Password</label><input type="password" id="su-pass"
+              placeholder="Min. 6 characters"></div>
+          <div class="fgroup"><label>Confirm Password</label><input type="password" id="su-pass2"
+              placeholder="Repeat password"></div>
+        </div>
+        <div class="fgroup">
+          <label>Dealership Name</label>
+          <input type="text" id="su-dealer" placeholder="e.g. Riverside Auto Group">
+        </div>
+        <div class="frow">
+          <div class="fgroup">
+            <label>Primary Brand</label>
+            <select id="su-brand">
+              <option value="">Select brand...</option>
+              <option>Ford</option>
+              <option>Toyota</option>
+              <option>BMW</option>
+              <option>Mercedes-Benz</option>
+              <option>Honda</option>
+              <option>Tesla</option>
+              <option>Audi</option>
+              <option>Chevrolet</option>
+              <option>Hyundai</option>
+              <option>Nissan</option>
+              <option>Volkswagen</option>
+              <option>Lexus</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Dealer Code</label>
+            <input type="text" id="su-code" placeholder="e.g. TX-4821">
+          </div>
+        </div>
+        <button class="btn-auth" onclick="doSignup()">Create Account</button>
+        <div class="auth-switch">Already have an account? <a onclick="switchToLogin()">Sign in here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+  <div id="page-login" class="page">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <div class="auth-grid-bg"></div>
+        <div class="brand-logo">
+          <div class="brand-icon">AV</div>
+          <div class="brand-name">Auto<span>Vault</span></div>
+        </div>
+        <div class="auth-tagline">
+          <h1>Welcome<br><em>Back.</em></h1>
+          <p>Sign in to access your dealer dashboard, track vehicle orders, search ORD-s, and manage your full inventory
+            across all brands.</p>
+        </div>
+        <div class="brand-showcase">
+          <p>Active Brands</p>
+          <div class="brand-logos" id="brand-logos-login"></div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <div class="auth-tab active">Sign In</div>
+          <div class="auth-tab" onclick="switchToSignup()">Create Account</div>
+        </div>
+        <div class="auth-form-title">Sign in to AutoVault</div>
+        <div class="auth-form-sub">Enter your credentials to access your portal</div>
+        <div id="login-error" class="auth-error"></div>
+        <div class="fgroup"><label>Username</label><input type="text" id="li-username" placeholder="your_username"
+            autocomplete="username"></div>
+        <div class="fgroup"><label>Password</label><input type="password" id="li-pass" placeholder="••••••••"
+            autocomplete="current-password"></div>
+        <button class="btn-auth" onclick="doLogin()">Sign In</button>
+        <div class="auth-divider"><span>or</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="quick-logins"></div>
+        <div class="auth-switch">Don't have an account? <a onclick="switchToSignup()">Sign up free</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+     APP
+══════════════════════════════════════ -->
+  <div id="page-app" class="page">
+    <nav class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand">
+          <div class="topbar-icon">AV</div>
+          <div class="topbar-name">Auto<span>Vault</span></div>
+        </div>
+        <div class="sep"></div>
+        <div class="nav-tabs">
+          <button class="ntab active" onclick="showView('dashboard',this)">Dashboard</button>
+          <button class="ntab" onclick="showView('search',this)">ORD- Search</button>
+          <button class="ntab" onclick="showView('inventory',this)">Inventory</button>
+          <button class="ntab" onclick="showView('order',this)">New Order</button>
+          <button class="ntab" id="crawler-tab" onclick="showView('crawler',this)">⚙ Crawler</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <div class="user-avatar" id="user-avatar" style="background:var(--accent)"></div>
+          <span class="user-info" id="user-info-pill">—</span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </nav>
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div id="view-dashboard" class="view active">
+        <div class="ph">
+          <h1 id="dash-title">Dashboard</h1>
+          <p id="dash-sub">Loading...</p>
+        </div>
+        <div class="stats-row" id="stats-row"></div>
+        <div class="card">
+          <div class="card-head">
+            <h3>My Vehicle Orders</h3>
+            <div style="display:flex;gap:10px">
+              <button id="btn-heal" class="btn btn-ghost btn-sm" onclick="triggerHealing()">🩹 Heal Stuck
+                Orders</button>
+              <button class="btn btn-primary btn-sm" onclick="showView('order',document.querySelectorAll('.ntab')[3])">+
+                New Order</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ORD- ID</th>
+                  <th>Brand</th>
+                  <th>Vehicle</th>
+                  <th>Trim</th>
+                  <th>Color</th>
+                  <th>MSRP</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                  <th>ETA</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dash-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div id="view-search" class="view">
+        <div class="ph">
+          <h1>ORD- Search</h1>
+          <p>Look up any vehicle by its 8-character ORD- ID</p>
+        </div>
+        <div class="search-box">
+          <div class="ord-row">
+            <div class="ord-field">
+              <label class="ord-label">Order Identification Number (ORD-)</label>
+              <input class="ord-inp" id="ord-inp" maxlength="8" placeholder="Enter 8-char ORD- ID..."
+                oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')doSearch()">
+            </div>
+            <button class="btn btn-primary" style="padding:13px 24px;font-size:13px"
+              onclick="doSearch()">Search</button>
+          </div>
+        </div>
+        <div id="search-err" class="auth-error" style="margin-bottom:16px"></div>
+        <div id="search-result"></div>
+        <div id="qvins-wrap">
+          <div
+            style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">
+            Quick fill — sample ORD-s</div>
+          <div class="qvins" id="qvins-grid"></div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div id="view-inventory" class="view">
+        <div class="ph">
+          <h1>Inventory</h1>
+          <p>All vehicles in the AutoVault database</p>
+        </div>
+        <div class="inv-head">
+          <button class="filter active" onclick="setFilter('ALL',this)">All</button>
+          <button class="filter" onclick="setFilter('ORDER RECEIVED',this)">Ordered</button>
+          <button class="filter" onclick="setFilter('PRODUCTION SCHEDULED',this)">Scheduled</button>
+          <button class="filter" onclick="setFilter('IN PRODUCTION',this)">In Production</button>
+          <button class="filter" onclick="setFilter('IN TRANSIT',this)">In Transit</button>
+          <button class="filter" onclick="setFilter('AT DEALER',this)">At Dealer</button>
+          <button class="filter" onclick="setFilter('DELIVERED',this)">Delivered</button>
+          <input class="search-filter" id="inv-search" placeholder="Search model, ORD- ID, color..."
+            oninput="renderInventory()">
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ORD ID</th>
+                  <th>Brand</th>
+                  <th>Vehicle</th>
+                  <th>Engine</th>
+                  <th>Color</th>
+                  <th>MSRP</th>
+                  <th>Status</th>
+                  <th>ETA</th>
+                  <th>Dealer</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW ORDER -->
+      <div id="view-order" class="view">
+        <div class="ph">
+          <h1>Place New Order</h1>
+          <p>Configure and submit a vehicle order</p>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div id="order-form-wrap" class="order-form">
+              <div class="fsec">
+                <div class="fsec-title">Brand & Model</div>
+                <div class="fgrid g3">
+                  <div class="fg"><label>Brand</label>
+                    <select id="o-brand" onchange="updateModels()">
+                      <option>Ford</option>
+                      <option>Toyota</option>
+                      <option>BMW</option>
+                      <option>Mercedes-Benz</option>
+                      <option>Honda</option>
+                      <option>Tesla</option>
+                      <option>Audi</option>
+                      <option>Chevrolet</option>
+                      <option>Hyundai</option>
+                      <option>Nissan</option>
+                    </select>
+                  </div>
+                  <div class="fg"><label>Model</label><select id="o-model" onchange="updateTrimsForm()"></select></div>
+                  <div class="fg"><label>Trim</label><select id="o-trim"></select></div>
+                  <div class="fg"><label>Year</label>
+                    <select id="o-year">
+                      <option>2025</option>
+                      <option>2024</option>
+                      <option>2026</option>
+                    </select>
+                  </div>
+                  <div class="fg"><label>Series / Style</label><select id="o-series">
+                      <option>Sedan</option>
+                      <option>SUV 4WD</option>
+                      <option>SUV FWD</option>
+                      <option>Pickup 4x4</option>
+                      <option>Pickup 2WD</option>
+                      <option>Coupe</option>
+                      <option>Convertible</option>
+                      <option>Wagon</option>
+                      <option>Van</option>
+                    </select></div>
+                  <div class="fg"><label>Body Color</label><select id="o-color">
+                      <option>Pearl White</option>
+                      <option>Midnight Black</option>
+                      <option>Deep Blue Metallic</option>
+                      <option>Solid Red</option>
+                      <option>Silver Metallic</option>
+                      <option>Racing Yellow</option>
+                      <option>Lunar Gray</option>
+                      <option>Ultra Red</option>
+                      <option>Stealth Gray</option>
+                      <option>Glacier Blue</option>
+                    </select></div>
+                </div>
+              </div>
+              <div class="fsec">
+                <div class="fsec-title">Powertrain</div>
+                <div class="fgrid">
+                  <div class="fg"><label>Engine</label><select id="o-engine">
+                      <option>2.0L Turbocharged I-4</option>
+                      <option>3.5L V6 EcoBoost</option>
+                      <option>5.0L V8</option>
+                      <option>3.0L Diesel I-6</option>
+                      <option>1.8L Hybrid I-4</option>
+                      <option>Dual Motor Electric All-Wheel</option>
+                      <option>Single Motor Electric RWD</option>
+                      <option>2.5L Hybrid Atkinson I-4</option>
+                    </select></div>
+                  <div class="fg"><label>Transmission</label><select id="o-trans">
+                      <option>8-Speed Automatic</option>
+                      <option>10-Speed Automatic</option>
+                      <option>6-Speed Manual</option>
+                      <option>7-Speed DCT</option>
+                      <option>CVT</option>
+                      <option>1-Speed Direct Drive</option>
+                    </select></div>
+                  <div class="fg"><label>Drive</label><select id="o-drive">
+                      <option>AWD</option>
+                      <option>4WD</option>
+                      <option>RWD</option>
+                      <option>FWD</option>
+                    </select></div>
+                  <div class="fg"><label>Fuel</label><select id="o-fuel">
+                      <option>Gasoline</option>
+                      <option>Diesel</option>
+                      <option>Hybrid</option>
+                      <option>Plug-in Hybrid</option>
+                      <option>Electric</option>
+                    </select></div>
+                </div>
+              </div>
+              <div class="fsec">
+                <div class="fsec-title">Options & Packages</div>
+                <div class="fgrid">
+                  <div class="fg"><label>Technology</label><select id="o-tech">
+                      <option>Advanced Driver Assist + Premium Nav</option>
+                      <option>Standard Infotainment</option>
+                      <option>Heads-Up Display Package</option>
+                      <option>Autonomous Driving Package</option>
+                      <option>None</option>
+                    </select></div>
+                  <div class="fg"><label>Comfort</label><select id="o-comfort">
+                      <option>Heated + Ventilated + Massage Seats</option>
+                      <option>Heated Front Seats</option>
+                      <option>Panoramic Sunroof</option>
+                      <option>Premium Audio (Harman/JBL/B&O)</option>
+                      <option>None</option>
+                    </select></div>
+                  <div class="fg"><label>Performance</label><select id="o-perf">
+                      <option>Sport Suspension + Brembo Brakes</option>
+                      <option>All-Season Tires</option>
+                      <option>Off-Road Package</option>
+                      <option>Tow Package</option>
+                      <option>None</option>
+                    </select></div>
+                  <div class="fg"><label>Interior Color</label><select id="o-int">
+                      <option>Black Leather</option>
+                      <option>Beige Leather</option>
+                      <option>Brown Full-Grain</option>
+                      <option>Gray Cloth</option>
+                      <option>White Vegan Leather</option>
+                    </select></div>
+                </div>
+              </div>
+              <div class="fsec">
+                <div class="fsec-title">Delivery Details</div>
+                <div class="fgrid">
+                  <div class="fg"><label>Dealer Code</label><input type="text" id="o-dcode" readonly
+                      style="opacity:.6;cursor:not-allowed"></div>
+                  <div class="fg"><label>Priority</label><select id="o-priority">
+                      <option value="10">10 — Stock Order</option>
+                      <option value="19">19 — Retail Customer</option>
+                      <option value="80">80 — Demo Unit</option>
+                    </select></div>
+                  <div class="fg full"><label>Customer Notes</label>
+                    <textarea id="o-notes" placeholder="Special requirements, customer name, etc..."></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="order-summary" id="ord-summary"></div>
+              <div style="display:flex;gap:10px">
+                <button class="btn btn-primary" onclick="submitOrder()">Submit Order</button>
+                <button class="btn btn-ghost" onclick="resetOrder()">Reset</button>
+              </div>
+            </div>
+            <div id="order-success" class="order-success">
+              <div class="suc-icon">✓</div>
+              <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:32px;margin-bottom:8px">Order
+                Submitted!</h2>
+              <p style="color:var(--muted);margin-bottom:14px">Your vehicle order has been received.</p>
+              <div class="suc-oid" id="suc-oid">—</div>
+              <p style="color:var(--muted);font-size:12px;margin-bottom:22px">Track this order via ORD- Search once
+                production is assigned.</p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-primary"
+                  onclick="showView('inventory',document.querySelectorAll('.ntab')[2])">View Inventory</button>
+                <button class="btn btn-outline" onclick="anotherOrder()">Place Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ════════════ CRAWLER STATUS VIEW ════════════ -->
+    <div id="view-crawler" class="view">
+      <div class="ph">
+        <h1>GenAI Crawler <span class="crawler-badge">MACHINE READABLE</span></h1>
+        <p>Playwright + AWS Bedrock Claude 3.7 Sonnet — 4-layer hybrid extraction pipeline</p>
+      </div>
+
+      <div class="cr-run-btn">
+        <button class="btn btn-primary" onclick="simulateCrawl()">▶ Run Simulation</button>
+        <button class="btn btn-outline" onclick="toggleDocs()">⚙ Selectors Reference</button>
+        <button class="btn btn-ghost" onclick="exportJSON()">↓ Export All ORD-s</button>
+      </div>
+
+      <div class="cr-grid">
+        <!-- Pipeline Status -->
+        <div class="cr-card">
+          <div class="cr-card-title">Pipeline Status</div>
+          <div id="cr-pipeline">
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-auth"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 1 ·
+                Browser Auth &amp; Login</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-auth">—</span>
+            </div>
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-nav"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 1 ·
+                ORD Navigation &amp; Search</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-nav">—</span>
+            </div>
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-ext"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 1 ·
+                HTML + data-* Extraction</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-ext">—</span>
+            </div>
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-gen"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 2 ·
+                Claude 3.7 Sonnet (Bedrock)</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-gen">—</span>
+            </div>
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-vis"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 3 ·
+                Vision Fallback</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-vis">—</span>
+            </div>
+            <div class="st-row">
+              <div class="st-dot2 wait" id="d-db"></div><span style="flex:1;font-size:12px;font-weight:500">Layer 4 ·
+                PostgreSQL Sync</span><span
+                style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="t-db">—</span>
+            </div>
+          </div>
+        </div>
+        <!-- Live Log -->
+        <div class="cr-card">
+          <div class="cr-card-title">Live Crawl Log</div>
+          <div class="cr-log" id="cr-log"><span class="li">// Select an ORD from the table below and click "Crawl" to
+              begin.</span></div>
+        </div>
+      </div>
+
+      <!-- Extracted Result Card -->
+      <div id="cr-result" style="display:none;margin-bottom:20px">
+        <div class="cr-card">
+          <div
+            style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+            <div>
+              <div class="cr-card-title">Extracted Data</div>
+              <div id="cr-veh-title"
+                style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--text)">—</div>
+            </div>
+            <div style="text-align:right">
+              <div
+                style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px">
+                AI Confidence</div>
+              <div id="cr-conf-val" style="font-size:22px;font-weight:800;color:var(--green)">—</div>
+              <div class="conf-bar" style="width:100px;margin-left:auto">
+                <div class="conf-fill ch" id="cr-conf-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden">
+            <div style="padding:14px;border-right:1px solid var(--border)">
+              <div class="cr-card-title" style="margin-bottom:10px">Vehicle Fields</div>
+              <div class="cr-field"><span class="cf-k">ORD ID</span><span class="cf-v"><code id="rf-vin">—</code></span>
+              </div>
+              <div class="cr-field"><span class="cf-k">Order Status</span><span class="cf-v" id="rf-status">—</span>
+              </div>
+              <div class="cr-field"><span class="cf-k">ETA</span><span class="cf-v" id="rf-eta">—</span></div>
+              <div class="cr-field"><span class="cf-k">MSRP</span><span class="cf-v" id="rf-msrp">—</span></div>
+              <div class="cr-field"><span class="cf-k">Stage %</span><span class="cf-v" id="rf-stage">—</span></div>
+            </div>
+            <div style="padding:14px;border-right:1px solid var(--border)">
+              <div class="cr-card-title" style="margin-bottom:10px">Dealer &amp; Build</div>
+              <div class="cr-field"><span class="cf-k">Dealer</span><span class="cf-v" id="rf-dealer">—</span></div>
+              <div class="cr-field"><span class="cf-k">Code</span><span class="cf-v"><code id="rf-dcode">—</code></span>
+              </div>
+              <div class="cr-field"><span class="cf-k">Plant</span><span class="cf-v" id="rf-plant">—</span></div>
+              <div class="cr-field"><span class="cf-k">Order Date</span><span class="cf-v" id="rf-odate">—</span></div>
+              <div class="cr-field"><span class="cf-k">Prod Date</span><span class="cf-v" id="rf-pdate">—</span></div>
+            </div>
+            <div style="padding:14px">
+              <div class="cr-card-title" style="margin-bottom:10px">Extraction Meta</div>
+              <div class="cr-field"><span class="cf-k">Method</span><span class="cf-v" id="rf-method">—</span></div>
+              <div class="cr-field"><span class="cf-k">AI Provider</span><span class="cf-v"
+                  id="rf-provider">bedrock</span></div>
+              <div class="cr-field"><span class="cf-k">DB Order ID</span><span class="cf-v"><code
+                    id="rf-dbid">—</code></span></div>
+              <div class="cr-field"><span class="cf-k">Timestamp</span><span class="cf-v" id="rf-ts">—</span></div>
+              <div class="cr-field"><span class="cf-k">Duration</span><span class="cf-v" id="rf-dur">—</span></div>
+            </div>
+          </div>
+          <div style="padding:14px 0 0">
+            <div class="cr-card-title" style="margin-bottom:8px">Extracted Options / Packages</div>
+            <div class="opts-wrap" id="rf-opts"></div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn btn-ghost btn-sm" onclick="toggleRaw()">{ } Raw JSON</button>
+            <pre id="cr-raw"
+              style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:10px;color:var(--accent2);overflow:auto;max-height:280px;margin-top:8px"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selectors Reference (toggle) -->
+      <div id="cr-docs" style="display:none;margin-bottom:20px">
+        <div class="cr-card">
+          <div class="cr-card-title">CSS Selectors &amp; Machine-Readable API Reference</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:10px">Playwright Selectors
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent2);line-height:2">
+                <div>#vin-inp — ORD input field</div>
+                <div>button[onclick="doSearch()"] — Search button</div>
+                <div>[data-crawler-result="true"] — Result container</div>
+                <div>[data-vin] — ORD value</div>
+                <div>[data-order-status] — Order status</div>
+                <div>[data-eta] — ETA date</div>
+                <div>[data-dealer-name] — Dealer name</div>
+                <div>[data-dealer-code] — Dealer code</div>
+                <div>[data-stage-pct] — Progress %</div>
+                <div>[data-options] — Options (pipe-sep)</div>
+                <div>#autovault-api — JSON blob</div>
+                <div>#meta-vins — All ORDs meta tag</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:10px">JSON API Endpoint</div>
+              <pre id="docs-api"
+                style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:9.5px;color:var(--muted);overflow:auto;max-height:260px">// After searching a VIN, read:
+// document.getElementById('autovault-api').textContent
+//
+// Returns the full vehicle JSON object.
+// See table below for all available ORD-s.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch ORD- table -->
+      <div class="cr-card">
+        <div class="cr-card-title">All Portal ORDs — Crawlable Inventory (17 vehicles)</div>
+        <div style="overflow-x:auto">
+          <table class="batch-tbl">
+            <thead>
+              <tr>
+                <th>ORD ID</th>
+                <th>Brand</th>
+                <th>Vehicle</th>
+                <th>Status</th>
+                <th>ETA</th>
+                <th>Stage</th>
+                <th>Dealer</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- ════════════ END CRAWLER VIEW ════════════ -->
+
+    <div class="footer">AutoVault Multi-Brand Dealer Portal &nbsp;·&nbsp; All major manufacturers &nbsp;·&nbsp; © 2024
+    </div>
+  </div>
+
+  <!-- DETAIL OVERLAY -->
+  <div id="overlay" class="overlay" onclick="closeOverlay(event)">
+    <div class="dpanel" id="dpanel"></div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════
+    // BRAND CONFIG
+    // ══════════════════════════════════════════════
+    const BRANDS = {
+      Ford: { color: '#003087', bg: 'rgba(0,48,135,.15)', text: '#60A5FA' },
+      Toyota: { color: '#EB0A1E', bg: 'rgba(235,10,30,.15)', text: '#FCA5A5' },
+      BMW: { color: '#1C69D3', bg: 'rgba(28,105,211,.15)', text: '#93C5FD' },
+      'Mercedes-Benz': { color: '#00ADEF', bg: 'rgba(0,173,239,.15)', text: '#67E8F9' },
+      Honda: { color: '#CC0000', bg: 'rgba(204,0,0,.15)', text: '#FCA5A5' },
+      Tesla: { color: '#E82127', bg: 'rgba(232,33,39,.15)', text: '#FCA5A5' },
+      Audi: { color: '#BB0A14', bg: 'rgba(187,10,20,.15)', text: '#FCA5A5' },
+      Chevrolet: { color: '#D4AF37', bg: 'rgba(212,175,55,.15)', text: '#FDE68A' },
+      Hyundai: { color: '#002C5F', bg: 'rgba(0,44,95,.15)', text: '#93C5FD' },
+      Nissan: { color: '#C3002F', bg: 'rgba(195,0,47,.15)', text: '#FCA5A5' },
+      Volkswagen: { color: '#001E50', bg: 'rgba(0,30,80,.15)', text: '#93C5FD' },
+      Lexus: { color: '#1A1A1A', bg: 'rgba(100,100,100,.15)', text: '#D1D5DB' },
+    };
+
+    const BRAND_MODELS = {
+      Ford: ['F-150', 'F-250 Super Duty', 'Mustang', 'Escape', 'Explorer', 'Expedition', 'Bronco', 'Maverick', 'Ranger', 'F-150 Lightning'],
+      Toyota: ['Camry', 'Corolla', 'RAV4', 'Highlander', 'Tacoma', 'Tundra', '4Runner', 'Prius', 'Supra', 'Sequoia'],
+      BMW: ['3 Series', '5 Series', '7 Series', 'X3', 'X5', 'X7', 'M3', 'M5', 'i4', 'iX'],
+      'Mercedes-Benz': ['C-Class', 'E-Class', 'S-Class', 'GLC', 'GLE', 'GLS', 'AMG GT', 'EQS', 'EQB', 'G-Class'],
+      Honda: ['Civic', 'Accord', 'CR-V', 'Pilot', 'Passport', 'Ridgeline', 'HR-V', 'Odyssey', 'Prologue'],
+      Tesla: ['Model 3', 'Model Y', 'Model S', 'Model X', 'Cybertruck'],
+      Audi: ['A4', 'A6', 'A8', 'Q5', 'Q7', 'Q8', 'e-tron', 'RS6', 'TT', 'R8'],
+      Chevrolet: ['Silverado 1500', 'Colorado', 'Equinox', 'Traverse', 'Tahoe', 'Suburban', 'Camaro', 'Corvette', 'Blazer EV'],
+      Hyundai: ['Sonata', 'Elantra', 'Tucson', 'Santa Fe', 'Palisade', 'Ioniq 5', 'Ioniq 6', 'Kona'],
+      Nissan: ['Altima', 'Sentra', 'Rogue', 'Murano', 'Pathfinder', 'Frontier', 'Titan', 'Ariya', 'GT-R'],
+      Volkswagen: ['Jetta', 'Passat', 'Tiguan', 'Atlas', 'ID.4', 'Golf GTI', 'Arteon'],
+      Lexus: ['ES 350', 'IS 500', 'LS 500', 'RX 350', 'GX 460', 'LX 600', 'LC 500', 'UX 250h'],
+    };
+
+    const BRAND_TRIMS = {
+      Ford: {
+        'F-150': ['XL', 'XLT', 'Lariat', 'King Ranch', 'Platinum', 'Limited', 'Raptor'],
+        'Mustang': ['EcoBoost', 'EcoBoost Premium', 'GT', 'GT Premium', 'Dark Horse', 'Shelby GT500'],
+        default: ['Base', 'XLT', 'Lariat', 'Platinum', 'Limited'],
+      },
+      Toyota: {
+        Camry: ['LE', 'SE', 'XLE', 'XSE', 'TRD', 'Hybrid LE', 'Hybrid XSE'],
+        RAV4: ['LE', 'XLE', 'XSE', 'Adventure', 'TRD Off-Road', 'Limited', 'Prime XSE'],
+        default: ['L', 'LE', 'SE', 'XLE', 'Limited'],
+      },
+      BMW: {
+        '3 Series': ['330i', '330e', 'M340i', 'M3', 'M3 Competition'],
+        '5 Series': ['530i', '540i', 'M550i', 'M5'],
+        default: ['sDrive', 'xDrive', 'M Sport', 'M Competition'],
+      },
+      'Mercedes-Benz': {
+        'C-Class': ['C 300', 'C 300 4MATIC', 'AMG C 43', 'AMG C 63'],
+        'G-Class': ['G 550', 'AMG G 63'],
+        default: ['Base', 'Premium', 'AMG Line', 'AMG'],
+      },
+      default: { default: ['Base', 'Sport', 'Premium', 'Elite', 'Ultimate'] },
+    };
+
+    const STATUS_BADGE = {
+      'ORDER RECEIVED': 'b-ordered', 'PRODUCTION SCHEDULED': 'b-scheduled',
+      'IN PRODUCTION': 'b-production', 'IN TRANSIT': 'b-transit',
+      'AT DEALER': 'b-dealer', 'DELIVERED': 'b-delivered',
+    };
+    const STAGES = ['Order Received', 'In Production', 'In Transit', 'At Dealer', 'Delivered'];
+    const STAGE_PCTS = [15, 45, 75, 90, 100];
+
+    // Helper for realistic dates
+    const d = (offset) => new Date(Date.now() + 86400000 * offset).toISOString().slice(0, 10);
+
+    // ══════════════════════════════════════════════
+    // SEED VEHICLES
+    // ══════════════════════════════════════════════
+    const SEED_VEHICLES = [
+      {
+        ord: 'ORD-2938', brand: 'GMC', order_status: 'IN PRODUCTION', year: '2024', model: 'Sierra 1500', trim: 'Denali Ultimate', series: 'Crew Cab', engine: '6.2L V8', fuel: 'Gasoline', drive: '4WD', trans: '10-Speed Auto', doors: '4', manufacturer: 'General Motors USA', plant_city: 'Roanoke', plant_state: 'Indiana', plant_code: 'R', ext_color: 'Titanium Rush Metallic', int_color: 'Alpine Umber', msrp: '$82,500', eta: '2026-03-27', dealer_name: 'Metro GMC Dallas', dealer_code: 'TX-7721', order_date: '2026-01-30', prod_date: '2026-02-20', stage: 'In Production at Plant', stage_pct: 45, options: ['Super Cruise', 'CarbonPro Bed', 'MultiPro Tailgate'],
+        phases_detail: [
+          {
+            phase_num: 1, status: 'completed', event_name: 'Order Confirmed',
+            events: [
+              { event_name: 'Order Received', actual_date: '2026-01-30', projected_date: '2026-01-30', status: 'completed' },
+              { event_name: 'Order Confirmed', actual_date: '2026-02-10', projected_date: '2026-02-10', status: 'completed' }
+            ]
+          },
+          {
+            phase_num: 2, status: 'inprogress', event_name: 'Ready for Shipment',
+            events: [
+              { event_name: 'Production Scheduled', actual_date: '2026-02-14', projected_date: '2026-02-14', status: 'completed' },
+              { event_name: 'Under Production', actual_date: '2026-02-20', projected_date: '2026-02-20', status: 'completed' },
+              { event_name: 'Ready for Shipment', actual_date: null, projected_date: '2026-03-12', status: 'current' }
+            ]
+          }
+        ]
+      },
+      {
+        ord: 'ORD-6174', brand: 'BMW', order_status: 'IN TRANSIT', year: '2024', model: 'X7', trim: 'xDrive40i', series: 'SUV', engine: '3.0L Inline-6 Turbo', fuel: 'Gasoline', drive: 'AWD', trans: '8-Speed Auto', doors: '4', manufacturer: 'BMW Manufacturing USA', plant_city: 'Spartanburg', plant_state: 'South Carolina', plant_code: 'S', ext_color: 'Skyscraper Grey', int_color: 'Coffee Extended Merino', msrp: '$81,900', eta: '2026-03-21', dealer_name: 'Prestige BMW Miami', dealer_code: 'FL-8821', order_date: '2026-02-04', prod_date: '2026-02-19', ship_date: '2026-03-01', arrived_date: null, delivered_date: null, stage: 'In Transit to Dealer', stage_pct: 75, options: ['Executive Package', 'Driving Assistance Pro', 'Climate Comfort Package'],
+        phases_detail: [
+          {
+            phase_num: 1, status: 'completed', event_name: 'Order Confirmed',
+            events: [
+              { event_name: 'Order Received', actual_date: '2026-02-04', projected_date: '2026-02-04', status: 'completed' },
+              { event_name: 'Order Confirmed', actual_date: '2026-02-05', projected_date: '2026-02-05', status: 'completed' }
+            ]
+          },
+          {
+            phase_num: 2, status: 'completed', event_name: 'Ready for Shipment',
+            events: [
+              { event_name: 'Production Scheduled', actual_date: '2026-02-07', projected_date: '2026-02-07', status: 'completed' },
+              { event_name: 'Under Production', actual_date: '2026-02-15', projected_date: '2026-02-15', status: 'completed' },
+              { event_name: 'Ready for Shipment', actual_date: '2026-02-19', projected_date: '2026-02-19', status: 'completed' }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    // ══════════════════════════════════════════════
+    // STATE & STORAGE
+    // ══════════════════════════════════════════════
+    let currentUser = null;
+    let allVehicles = [...SEED_VEHICLES];
+    let invFilter = 'ALL';
+
+    const DEMO_USER = {
+      username: "demo_dealer", password: "demo123", firstName: "Demo", lastName: "Dealer",
+      email: "demo@autovault.com", dealerName: "AutoVault Demo Dealership",
+      dealerCode: "DEMO-001", primaryBrand: "Ford", isLoggedIn: true
+    };
+
+    function getUsers() {
+      try {
+        let u = localStorage.getItem('autovault_users');
+        if (!u) return {};
+        let data = JSON.parse(u);
+        // Handle array format (used by crawler)
+        if (Array.isArray(data)) {
+          let obj = {};
+          data.forEach(user => { if (user.username) obj[user.username.toLowerCase()] = user; });
+          return obj;
+        }
+        return data;
+      } catch { return {} }
+    }
+
+    function saveUsers(u) {
+      localStorage.setItem('autovault_users', JSON.stringify(u));
+      // Duplicate as array for crawler compatibility
+      localStorage.setItem('av_user_list', JSON.stringify(Object.values(u)));
+    }
+
+    function getSession() { try { return JSON.parse(localStorage.getItem('currentUser') || 'null') } catch { return null } }
+    function saveSession(u) { localStorage.setItem('currentUser', JSON.stringify(u)) }
+    function clearSession() { localStorage.removeItem('currentUser') }
+
+    // ══════════════════════════════════════════════
+    // BRAND DISPLAY INIT
+    // ══════════════════════════════════════════════
+    function initBrandLogos() {
+      const brands = Object.keys(BRANDS);
+      const html = brands.map(b => `<div class="b-logo">${b}</div>`).join('');
+      const el1 = document.getElementById('brand-logos-left');
+      const el2 = document.getElementById('brand-logos-login');
+      if (el1) el1.innerHTML = html;
+      if (el2) el2.innerHTML = html;
+    }
+
+    // ══════════════════════════════════════════════
+    // AUTH PAGES
+    // ══════════════════════════════════════════════
+    function switchToSignup() {
+      document.getElementById('page-login').classList.remove('active');
+      document.getElementById('page-signup').classList.add('active');
+    }
+    function switchToLogin() {
+      document.getElementById('page-signup').classList.remove('active');
+      document.getElementById('page-login').classList.add('active');
+      renderQuickLogins();
+    }
+
+    function doSignup() {
+      const fname = document.getElementById('su-fname').value.trim();
+      const lname = document.getElementById('su-lname').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const username = document.getElementById('su-username').value.trim().toLowerCase();
+      const pass = document.getElementById('su-pass').value;
+      const pass2 = document.getElementById('su-pass2').value;
+      const dealer = document.getElementById('su-dealer').value.trim();
+      const brand = document.getElementById('su-brand').value;
+      const code = document.getElementById('su-code').value.trim();
+      const err = document.getElementById('signup-error');
+      const suc = document.getElementById('signup-success');
+      err.classList.remove('show'); suc.classList.remove('show');
+
+      if (!fname || !lname) { err.textContent = 'Please enter your first and last name.'; err.classList.add('show'); return }
+      if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email address.'; err.classList.add('show'); return }
+      if (!username || username.length < 3) { err.textContent = 'Username must be at least 3 characters.'; err.classList.add('show'); return }
+      if (!pass || pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return }
+      if (pass !== pass2) { err.textContent = 'Passwords do not match.'; err.classList.add('show'); return }
+      if (!dealer) { err.textContent = 'Please enter your dealership name.'; err.classList.add('show'); return }
+      if (!brand) { err.textContent = 'Please select your primary brand.'; err.classList.add('show'); return }
+
+      const users = getUsers();
+      if (users[username]) { err.textContent = `Username "${username}" is already taken. Please choose another.`; err.classList.add('show'); return }
+
+      users[username] = {
+        username, password: pass, firstName: fname, lastName: lname,
+        email, dealerName: dealer, primaryBrand: brand, dealerCode: code || 'UNASSIGNED',
+        createdAt: new Date().toISOString(),
+      };
+      saveUsers(users);
+      suc.classList.add('show');
+      setTimeout(() => { switchToLogin(); document.getElementById('li-username').value = username; }, 1800);
+    }
+
+    function doLogin() {
+      const username = document.getElementById('li-username').value.trim().toLowerCase();
+      const pass = document.getElementById('li-pass').value;
+      const err = document.getElementById('login-error');
+      err.classList.remove('show');
+
+      const users = getUsers();
+      const user = users[username];
+      if (!user || user.password !== pass) { err.textContent = 'Invalid username or password. Please try again.'; err.classList.add('show'); return }
+
+      currentUser = user;
+      saveSession(user);
+      launchApp();
+    }
+
+    async function syncliveData() {
+      try {
+        const res = await fetch('/all-orders');
+        if (!res.ok) return;
+        const liveOrders = await res.json();
+        if (Array.isArray(liveOrders) && liveOrders.length > 0) {
+          // Merge live orders into allVehicles, prioritizing live data
+          const ordMap = {};
+          // Start with seed data
+          SEED_VEHICLES.forEach(v => { ordMap[v.ord] = v; });
+          // Overwrite with live data from DB
+          liveOrders.forEach(v => {
+            const status = v.status?.toUpperCase();
+            // Dynamic progress calculation
+            let pct = 20;
+            if (status === 'PRODUCTION SCHEDULED') pct = 30;
+            if (status === 'IN PRODUCTION') pct = 45;
+            if (status === 'IN TRANSIT') pct = 65;
+            if (status === 'AT DEALER') pct = 85;
+            if (status === 'DELIVERED' || status === 'COMPLETED') pct = 100;
+
+            ordMap[v.order_id] = {
+              ...ordMap[v.order_id],
+              ord: v.order_id,
+              brand: v.manufacturer_name?.split(' ')[1] || 'GMC',
+              order_status: status === 'COMPLETED' ? 'DELIVERED' : (status || 'ORDER RECEIVED'),
+              year: v.manufacturer_name?.split(' ')[0] || '2024',
+              model: v.manufacturer_name?.split(' ').slice(2, 4).join(' ') || 'Sierra',
+              msrp: v.msrp || ordMap[v.order_id]?.msrp || '$75,000',
+              eta: v.eta || ordMap[v.order_id]?.eta,
+              order_date: v.order_date,
+              prod_date: v.prod_date,
+              ship_date: v.ship_date,
+              arrived_date: v.arrived_date,
+              delivered_date: v.delivered_date,
+              stage: status === 'COMPLETED' || status === 'DELIVERED' ? 'Delivered to Customer' : (status ? `${status} Phase` : 'In Process'),
+              stage_pct: pct,
+              is_stale: v.is_stale,
+              phases_detail: v.phases_detail,
+              // ETA parsing for local projection fallback
+              base_eta: v.eta
+            };
+          });
+          const staleIds = liveOrders.filter(v => v.is_stale).map(v => v.order_id);
+          if (staleIds.length > 0) {
+            console.warn("Auto-healing stale orders:", staleIds);
+            // Trigger healing for stale orders — they have projected dates in the past without actual dates
+            staleIds.forEach(id => triggerHealing(id, true));
+          }
+
+          // Also check local vehicles for phase staleness using our computed dates
+          allVehicles.forEach(v => {
+            if (v.order_status === 'DELIVERED') return;
+            const today = new Date().toISOString().slice(0, 10);
+            const STATUS_TO_PHASE_STATE_LOCAL = {
+              'ORDER RECEIVED': ['inprogress', 'waiting'],
+              'PRODUCTION SCHEDULED': ['completed', 'inprogress'],
+              'IN PRODUCTION': ['completed', 'inprogress'],
+              'IN TRANSIT': ['completed', 'completed'],
+              'AT DEALER': ['completed', 'completed'],
+              'DELIVERED': ['completed', 'completed'],
+            };
+            const states = STATUS_TO_PHASE_STATE_LOCAL[(v.order_status || '').toUpperCase()] || STATUS_TO_PHASE_STATE_LOCAL['ORDER RECEIVED'];
+            const healedPhases = computePhaseDates(v);
+            const hasStalePhase = states.some((ps, i) => {
+              if (ps !== 'inprogress' && ps !== 'waiting') return false;
+              const ph = healedPhases[i] || {};
+              const evList = ph.events || [];
+              // Find first pending event (no actual_date) — if its projected is still in the past → stale
+              const firstPending = evList.find(e => !e.actual_date && e.projected_date);
+              const anyActual = evList.some(e => e.actual_date);
+              if (!firstPending) return false;
+              return firstPending.projected_date <= today && !anyActual;
+            });
+            if (hasStalePhase && !v.is_stale) {
+              console.warn(`Phase staleness detected locally for ${v.ord} — triggering heal`);
+              v.is_stale = true;
+              triggerHealing(v.ord, true);
+            }
+          });
+
+          allVehicles = Object.values(ordMap);
+          console.log("Live data synced:", allVehicles.length, "vehicles");
+        }
+      } catch (e) { console.error("Sync failed:", e); }
+    }
+
+    async function triggerHealing(ordId = null, silent = false) {
+      const btn = document.getElementById('btn-heal');
+      if (btn && !ordId) {
+        btn.disabled = true;
+        btn.textContent = '⏱ Healing Started...';
+      }
+      try {
+        await fetch('/heal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ord_id: ordId })
+        });
+        if (!silent) {
+          alert(ordId ? `Refreshing data for ${ordId}...` : 'Self-healing agent has been started in the background.');
+        }
+      } catch (e) { if (!silent) alert('Failed to start healing agent.'); }
+
+      if (btn && !ordId) {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = '🩹 Heal Stuck Orders';
+        }, 5000);
+      }
+    }
+
+    function doLogout() {
+      currentUser = null; clearSession();
+      document.getElementById('page-app').classList.remove('active');
+      document.getElementById('page-login').classList.add('active');
+      document.getElementById('li-username').value = '';
+      document.getElementById('li-pass').value = '';
+      renderQuickLogins();
+    }
+
+    function renderQuickLogins() {
+      const users = getUsers();
+      const el = document.getElementById('quick-logins');
+      if (!el) return;
+      const keys = Object.keys(users);
+      if (!keys.length) { el.innerHTML = '<p style="font-size:12px;color:var(--subtle);text-align:center">No accounts yet — create one above</p>'; return }
+      el.innerHTML = keys.slice(0, 4).map(u => `
+    <button onclick="quickLogin('${u}')" style="
+      background:var(--card);border:1px solid var(--border);border-radius:8px;
+      padding:10px 14px;cursor:pointer;transition:all .15s;text-align:left;display:flex;align-items:center;gap:12px;width:100%
+    " onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="width:32px;height:32px;border-radius:50%;background:${getBrandColor(users[u].primaryBrand)};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0">${users[u].firstName[0]}${users[u].lastName[0]}</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${users[u].firstName} ${users[u].lastName}</div>
+        <div style="font-size:11px;color:var(--muted)">${users[u].dealerName} · ${users[u].primaryBrand}</div>
+      </div>
+    </button>
+  `).join('');
+    }
+
+    function quickLogin(username) {
+      document.getElementById('li-username').value = username;
+      document.getElementById('li-pass').focus();
+    }
+
+    function getBrandColor(brand) {
+      return (BRANDS[brand] || { color: '#F0883E' }).color;
+    }
+
+    // ══════════════════════════════════════════════
+    // APP LAUNCH
+    // ══════════════════════════════════════════════
+    async function launchApp() {
+      document.getElementById('page-login').classList.remove('active');
+      document.getElementById('page-signup').classList.remove('active');
+      document.getElementById('page-app').classList.add('active');
+
+      const initials = currentUser.firstName[0] + (currentUser.lastName[0] || '');
+      const av = document.getElementById('user-avatar');
+      av.textContent = initials;
+      av.style.background = getBrandColor(currentUser.primaryBrand);
+      document.getElementById('user-info-pill').textContent = `${currentUser.firstName} ${currentUser.lastName} · ${currentUser.dealerCode}`;
+      document.getElementById('dash-title').textContent = `Dashboard`;
+      document.getElementById('dash-sub').textContent = `Welcome back, ${currentUser.firstName} — ${currentUser.dealerName} (${currentUser.dealerCode})`;
+      document.getElementById('o-dcode').value = currentUser.dealerCode;
+
+      await syncliveData();
+      renderDashboard();
+      renderInventory();
+      renderQuickVins();
+      updateModels();
+      updateOrderSummary();
+      document.querySelectorAll('.ntab')[0].click();
+    }
+
+    // ══════════════════════════════════════════════
+    // NAVIGATION
+    // ══════════════════════════════════════════════
+    function showView(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+      const v = document.getElementById('view-' + name);
+      if (v) { v.classList.add('active') }
+      if (btn) btn.classList.add('active');
+    }
+
+    // ══════════════════════════════════════════════
+    // DASHBOARD
+    // ══════════════════════════════════════════════
+    function renderDashboard() {
+      const veh = allVehicles;
+      const stats = [
+        { l: 'Total Vehicles', v: veh.length, c: 'c1' },
+        { l: 'In Transit', v: veh.filter(x => x.order_status === 'IN TRANSIT').length, c: 'c4' },
+        { l: 'In Production', v: veh.filter(x => x.order_status === 'IN PRODUCTION' || x.order_status === 'PRODUCTION SCHEDULED').length, c: 'c3' },
+        { l: 'At Dealer', v: veh.filter(x => x.order_status === 'AT DEALER').length, c: 'c2' },
+        { l: 'Delivered', v: veh.filter(x => x.order_status === 'DELIVERED').length, c: 'c5' },
+      ];
+      document.getElementById('stats-row').innerHTML = stats.map(s => `
+    <div class="scard ${s.c}">
+      <div class="slabel">${s.l}</div>
+      <div class="sval">${s.v}</div>
+    </div>
+  `).join('');
+
+      document.getElementById('dash-tbody').innerHTML = veh.map(v => `
+    <tr onclick="openDetail('${v.ord}')">
+      <td><code style="font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--surface);padding:2px 6px;border-radius:4px;color:var(--muted)">${v.ord}</code></td>
+      <td>${coBadge(v.brand)}</td>
+      <td><strong style="font-size:12px">${v.year} ${v.brand} ${v.model}</strong><br><span style="font-size:10px;color:var(--muted)">${v.series}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${v.trim}</td>
+      <td style="font-size:11px">${v.ext_color}</td>
+      <td style="font-weight:600;font-size:12px">${v.msrp}</td>
+      <td><span class="badge ${STATUS_BADGE[v.order_status] || ''}">${v.order_status}</span>
+          ${v.is_stale ? '<br><span style="font-size:8px;color:var(--red);font-weight:700">STALE — REFRESHING...</span>' : ''}
+      </td>
+      <td style="min-width:90px">
+        <div class="pbar"><div class="pfill" style="width:${v.stage_pct}%"></div></div>
+        <span style="font-size:9px;color:var(--muted)">${v.stage_pct}%</span>
+      </td>
+      <td style="font-size:11px;color:var(--muted)">${v.eta || '—'}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openDetail('${v.ord}')">View</button></td>
+    </tr>
+  `).join('');
+    }
+
+    function coBadge(brand) {
+      const b = BRANDS[brand] || { bg: 'rgba(255,255,255,.1)', text: '#aaa' };
+      return `<span class="co-badge" style="background:${b.bg};color:${b.text}">${brand}</span>`;
+    }
+
+    // ══════════════════════════════════════════════
+    // ORD- SEARCH
+    // ══════════════════════════════════════════════
+    function renderQuickLogins() {
+      const el = document.getElementById('qords-grid');
+      if (!el) return;
+      const samples = allVehicles.slice(0, 8);
+      el.innerHTML = samples.map(v => `
+    <button class="qord" onclick="fillAndSearch('${v.ord}')">
+      <code>${v.ord}</code>
+      <span class="qord-label">${v.year} ${v.model} ${v.trim}</span>
+      <span class="qord-co">${v.brand} · ${v.order_status}</span>
+    </button>
+  `).join('');
+    }
+
+    function fillAndSearch(ord) {
+      document.getElementById('ord-inp').value = ord;
+      doSearch();
+    }
+
+    function doSearch() {
+      const raw = document.getElementById('ord-inp').value.trim().toUpperCase();
+      const err = document.getElementById('search-err');
+      const res = document.getElementById('search-result');
+      const qw = document.getElementById('qords-wrap');
+      err.classList.remove('show'); res.innerHTML = '';
+
+      if (!raw) { err.textContent = 'Please enter an ORD- ID.'; err.classList.add('show'); return }
+      if (raw.length !== 8) { err.textContent = `ORD- ID must be 8 characters (e.g., ORD-1002). You entered ${raw.length}.`; err.classList.add('show'); return }
+
+      const v = allVehicles.find(x => x.ord === raw);
+      if (!v) { err.textContent = `ORD ID "${raw}" not found. Try one of the sample IDs below.`; err.classList.add('show'); return }
+
+      if (qw) qw.style.display = 'none';
+      res.innerHTML = buildResult(v);
+    }
+
+    // ══════════════════════════════════════════════
+    // SHARED PHASE LOGIC (mirrors Streamlit dashboard)
+    // ══════════════════════════════════════════════
+    const PHASE_META = [
+      { icon: '📋', label: 'Order Intake', desc: 'Order logged in OEM system', evName: 'Order Confirmed' },
+      { icon: '🏭', label: 'Production', desc: 'Vehicle manufactured at plant', evName: 'Ready for Shipment' },
+    ];
+
+    const STATUS_TO_PHASE_STATE = {
+      'ORDER RECEIVED': ['inprogress', 'waiting'],
+      'PRODUCTION SCHEDULED': ['completed', 'inprogress'],
+      'IN PRODUCTION': ['completed', 'inprogress'],
+      'IN TRANSIT': ['completed', 'completed'],
+      'AT DEALER': ['completed', 'completed'],
+      'DELIVERED': ['completed', 'completed'],
+    };
+
+    function daysFromNow(n) {
+      const d = new Date(); d.setDate(d.getDate() + n);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function isDatePast(dateStr) {
+      if (!dateStr) return false;
+      try { return new Date(dateStr) <= new Date(); } catch { return false; }
+    }
+
+    // Phase durations in days — MUST match db_layer.py DURATIONS
+    const PHASE_DURATIONS = { phase_01: 1, phase_02: 12 };
+
+    function addDays(dateStr, n) {
+      const d = new Date(dateStr); d.setDate(d.getDate() + n);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function parseDate(raw) {
+      if (!raw) return null;
+      const clean = String(raw).replace('ETA:', '').trim();
+      // Try ISO first, then m/d/y
+      const d = new Date(clean);
+      return isNaN(d.getTime()) ? null : clean.slice(0, 10) || d.toISOString().slice(0, 10);
+    }
+
+    function computePhaseDates(v) {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const anchorDate = new Date(); anchorDate.setDate(anchorDate.getDate() + 3);
+
+      let phases = v.phases_detail;
+
+      // Ensure phases exists and is correct length
+      if (!phases || !Array.isArray(phases) || phases.length !== 2) {
+        // Fallback Builder (existing logic, refactored for clarity)
+        const status = (v.order_status || 'ORDER RECEIVED').toUpperCase().trim();
+        const ACTIVE_MAP = {
+          'ORDER RECEIVED': 1, 'PRODUCTION SCHEDULED': 2, 'IN PRODUCTION': 2,
+          'IN TRANSIT': 3, 'AT DEALER': 4, 'DELIVERED': 6
+        };
+        const activeIdx = ACTIVE_MAP[status] || 1;
+        const baseline = addDays(todayStr, 3);
+        const hist = addDays(todayStr, -20);
+
+        // Very basic fallback phase generation
+        phases = Array.from({ length: 2 }, (_, i) => {
+          const pBase = (i + 1 === activeIdx) ? baseline : (i + 1 < activeIdx ? hist : baseline);
+          const name = PHASE_META[i].evName;
+          const phStatus = (i + 1 === activeIdx) ? 'inprogress' : (i + 1 < activeIdx ? 'completed' : 'waiting');
+          return {
+            phase_num: i + 1,
+            status: phStatus,
+            event_name: name,
+            events: [{
+              event_name: name,
+              actual_date: (phStatus === 'completed') ? pBase : null,
+              projected_date: pBase,
+              status: phStatus === 'completed' ? 'completed' : (phStatus === 'inprogress' ? 'current' : 'waiting')
+            }]
+          };
+        });
+      }
+
+      // ⚡ HIGH-FIDELITY CASCADING HEAL:
+      // Rule: If an event has passed Projected Date but has no Actual Date, 
+      // shift it to Today + 3 and shift ALL following events by that same delta.
+      let cumulativeShift = 0;
+
+      const healedPhases = phases.map(ph => {
+        const phEvents = (ph.events || []).map(ev => {
+          let proj = ev.projected_date;
+          if (!proj) return ev;
+
+          // 1. Shift by cumulative amount
+          if (cumulativeShift > 0) {
+            proj = addDays(proj, cumulativeShift);
+          }
+
+          // 2. Check if this specific event is "passed but not done"
+          const isPending = (ev.status === 'current' || ev.status === 'waiting' || (ph.status !== 'completed' && !ev.actual_date));
+          if (isPending && !ev.actual_date) {
+            const projD = new Date(proj);
+            if (projD < anchorDate) {
+              const diffMs = anchorDate.getTime() - projD.getTime();
+              const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+              if (diffDays > 0) {
+                cumulativeShift += diffDays;
+                proj = addDays(proj, diffDays);
+              }
+            }
+          }
+          return { ...ev, projected_date: proj };
+        });
+        return { ...ph, events: phEvents };
+      });
+
+      return healedPhases;
+    }
+
+    function buildPhaseCards(v, compact = false) {
+      const status = (v.order_status || 'ORDER RECEIVED').toUpperCase().trim();
+      const states = STATUS_TO_PHASE_STATE[status] || STATUS_TO_PHASE_STATE['ORDER RECEIVED'];
+      const today = new Date().toISOString().slice(0, 10);
+
+      // ── ALWAYS use healed phases from computePhaseDates ──────────────────
+      // This ensures: overdue projected dates are shifted to future,
+      // all downstream events cascade by the same delta.
+      const healedPhases = computePhaseDates(v);
+
+      return PHASE_META.map((pm, i) => {
+        const ps = states[i];
+        const healedPh = healedPhases[i] || {};
+        const evList = healedPh.events || [];
+
+        // Phase-level summary dates: for completed phases use actual; for others use last event projected
+        const completedEvs = evList.filter(e => e.actual_date);
+        const pendingEvs = evList.filter(e => !e.actual_date && e.projected_date);
+        const lastActual = completedEvs.length ? completedEvs[completedEvs.length - 1].actual_date : null;
+        const firstPending = pendingEvs.length ? pendingEvs[0].projected_date : null;
+        const lastPending = pendingEvs.length ? pendingEvs[pendingEvs.length - 1].projected_date : null;
+
+        // A phase is stale only if it's actively in-progress or waiting AND
+        // the FIRST pending event's projected date is still in the past (shouldn't happen
+        // after computePhaseDates heal, but guard just in case)
+        const isStale = (ps === 'inprogress' || ps === 'waiting')
+          && firstPending && firstPending <= today
+          && !lastActual;
+
+        let pillCls, pillTxt, phCardCls;
+        if (isStale) {
+          pillCls = 'overdue'; pillTxt = '⚠ OVERDUE';
+          phCardCls = 'stale';
+        } else if (ps === 'completed') {
+          pillCls = 'done'; pillTxt = '✓ Completed';
+          phCardCls = 'completed';
+        } else if (ps === 'inprogress') {
+          pillCls = 'prog'; pillTxt = '⚡ In Progress';
+          phCardCls = 'inprogress';
+        } else {
+          pillCls = 'wait'; pillTxt = '○ Pending';
+          phCardCls = 'waiting';
+        }
+
+        const healBtn = isStale
+          ? `<button class="stale-heal-btn" onclick="event.stopPropagation();triggerHealing('${v.ord}')">🔄 Crawl Now</button>`
+          : '';
+
+        // ── Render each sub-event using the HEALED projected dates ──────────
+        let eventsHtml = '';
+        if (evList.length > 0) {
+          eventsHtml = evList.map(ev => {
+            const evA = ev.actual_date || null;
+            const evP = ev.projected_date || null;
+            const evS = ev.status || (evA ? 'completed' : 'waiting');
+
+            // Colour coding:
+            // actual_date present + completed → green "actual"
+            // actual_date present + current/inprog → orange (started but not done)
+            // projected only → blue "projected"
+            // projected in past with no actual → red "overdue"
+            let aCls = '';
+            if (evA) aCls = (evS === 'completed') ? 'actual' : 'prog';
+
+            let pCls = '';
+            if (evP) {
+              if (evA) {
+                pCls = 'actual'; // projected == actual when both set on completed events
+              } else if (evP <= today && evS !== 'completed') {
+                pCls = 'overdue';
+              } else {
+                pCls = 'projected';
+              }
+            }
+
+            return `
+              <div class="ph-ev-milestone">
+                <div class="ph-ev-name">${ev.event_name}</div>
+                <div class="ph-dates" style="font-size:10px; opacity:0.85">
+                  Actual: <span class="ph-date-val ${aCls}">${evA || '—'}</span>
+                  <span style="margin:0 4px; opacity:0.3">|</span>
+                  Projected: <span class="ph-date-val ${pCls}">${evP || '—'}</span>
+                </div>
+              </div>`;
+          }).join('');
+        } else {
+          // Minimal fallback when no event detail available
+          eventsHtml = `
+            <div class="ph-event-name" style="margin-bottom:6px">${pm.evName}</div>
+            <div class="ph-dates">
+              ${lastActual ? `<span class="ph-date-item"><span class="ph-date-label">Actual:</span><span class="ph-date-val actual">${lastActual}</span></span>` : ''}
+              ${lastPending ? `<span class="ph-date-item"><span class="ph-date-label">Projected:</span><span class="ph-date-val projected">${lastPending}</span></span>` : ''}
+            </div>`;
+        }
+
+        return `<div class="ph-card2 ${phCardCls}">
+          <div class="ph-icon">${pm.icon}</div>
+          <div class="ph-body">
+            <div class="ph-head-row">
+              <span class="ph-num">Phase ${String(i + 1).padStart(2, '0')}</span>
+              <span class="ph-name">${pm.label}</span>
+            </div>
+            <div class="ph-desc">${pm.desc}</div>
+            <div class="ph-milestones">${eventsHtml}</div>
+          </div>
+          <div class="ph-badge">
+            <span class="ph-pill ${pillCls}">${pillTxt}</span>
+            ${healBtn}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function buildResult(v) {
+      const bc = STATUS_BADGE[v.order_status] || '';
+      const br = BRANDS[v.brand] || { bg: 'rgba(255,255,255,.1)', text: '#fff' };
+
+      // Compact dot tracker (top hero) — still show for quick visual
+      const dots = STAGES.map((s, i) => {
+        const pct = STAGE_PCTS[i];
+        const cls = v.stage_pct > pct ? 'done' : v.stage_pct >= pct ? 'curr' : '';
+        const line = i < STAGES.length - 1 ? `<div class="pline ${v.stage_pct > pct ? 'done' : ''}"></div>` : '';
+        return `<div class="pstep"><div class="pdot ${cls}">${v.stage_pct >= pct ? '✓' : i + 1}</div><span class="plabel">${s}</span>${line}</div>`;
+      }).join('');
+
+      return `<div style="animation:fadeUp .3s ease"
+    data-crawler-result="true"
+    data-ord="${v.ord}"
+    data-brand="${v.brand}"
+    data-model="${v.model}"
+    data-year="${v.year}"
+    data-trim="${v.trim}"
+    data-order-status="${v.order_status}"
+    data-eta="${v.eta || ''}"
+    data-dealer-name="${v.dealer_name}"
+    data-dealer-code="${v.dealer_code}"
+    data-msrp="${v.msrp}"
+    data-stage="${v.stage}"
+    data-stage-pct="${v.stage_pct}"
+    data-engine="${v.engine}"
+    data-fuel="${v.fuel}"
+    data-drive="${v.drive}"
+    data-plant-city="${v.plant_city}"
+    data-plant-state="${v.plant_state}"
+    data-manufacturer="${v.manufacturer}"
+    data-order-date="${v.order_date || ''}"
+    data-prod-date="${v.prod_date || ''}"
+    data-ship-date="${v.ship_date || ''}"
+    data-arrived-date="${v.arrived_date || ''}"
+    data-delivered-date="${v.delivered_date || ''}"
+    data-options="${(v.options || []).join('|')}"
+    data-int-color="${v.int_color}"
+    data-ext-color="${v.ext_color}"
+  >
+  <div class="res-hero">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span class="co-badge" style="background:${br.bg};color:${br.text};font-size:12px">${v.brand}</span>
+          <span class="badge ${bc}">${v.order_status}</span>
+          ${v.is_stale ? '<span class="ph-pill overdue" style="font-size:9px">⚠ STALE — REFRESHING</span>' : ''}
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--text);margin-bottom:6px">${v.year} ${v.brand} ${v.model}</div>
+        <div style="font-size:15px;color:var(--muted);margin-bottom:6px">${v.trim} — ${v.series}</div>
+        <code style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--subtle)">${v.ord}</code>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:36px;color:var(--accent)">${v.msrp}</div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase">MSRP</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted)">ETA: <strong style="color:var(--text)">${v.eta || 'TBD'}</strong></div>
+      </div>
+    </div>
+    <div class="prog-track">${dots}</div>
+  </div>
+  <div class="res-body">
+    <div class="res-grid">
+      <div class="res-sec">
+        <div class="res-sec-title">Vehicle Specs</div>
+        ${fr('Year', v.year)}${fr('Model', v.model)}${fr('Trim', v.trim)}${fr('Series', v.series)}${fr('Fuel', v.fuel)}${fr('Drive', v.drive)}
+      </div>
+      <div class="res-sec">
+        <div class="res-sec-title">Powertrain & Build</div>
+        ${fr('Engine', v.engine)}${fr('Transmission', v.trans)}${fr('Plant', v.plant_city + ', ' + v.plant_state)}${fr('Plant Code', v.plant_code)}${fr('Manufacturer', v.manufacturer)}
+      </div>
+      <div class="res-sec">
+        <div class="res-sec-title">Order & Dealer</div>
+        ${fr('Dealer', v.dealer_name)}${fr('Code', v.dealer_code)}${fr('Order Date', v.order_date)}${fr('Prod Date', v.prod_date || 'TBD')}${fr('Status', v.order_status)}
+      </div>
+    </div>
+    <div style="padding:16px 20px;display:flex;gap:20px;border-bottom:1px solid var(--border);flex-wrap:wrap">
+      <div><div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Exterior</div><div style="font-weight:600;font-size:13px">${v.ext_color}</div></div>
+      <div style="width:1px;background:var(--border)"></div>
+      <div><div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Interior</div><div style="font-weight:600;font-size:13px">${v.int_color}</div></div>
+    </div>
+    <div style="border-bottom:1px solid var(--border)">
+      <div style="padding:14px 20px 10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Order Phase Timeline</div>
+      <div class="ph-cards-wrap">${buildPhaseCards(v)}</div>
+    </div>
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
+      <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Options & Packages</div>
+      <div class="opts-wrap">${v.options.map(o => `<span class="otag">${o}</span>`).join('')}</div>
+    </div>
+    <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-weight:600;color:var(--text)">${v.stage}</span>
+      <span style="font-size:12px;font-weight:700;color:var(--accent)">${v.stage_pct}% Complete</span>
+    </div>
+  </div></div>`;
+    }
+
+    function fr(k, v) { return `<div class="frow2"><span class="fk">${k}</span><span class="fv">${v || '—'}</span></div>` }
+
+    // ══════════════════════════════════════════════
+    // INVENTORY
+    // ══════════════════════════════════════════════
+    function renderInventory() {
+      const q = (document.getElementById('inv-search') || {}).value || '';
+      let veh = invFilter === 'ALL' ? allVehicles : allVehicles.filter(v => v.order_status === invFilter);
+      if (q) veh = veh.filter(v =>
+        v.ord.includes(q.toUpperCase()) || v.model.toLowerCase().includes(q.toLowerCase()) ||
+        v.ext_color.toLowerCase().includes(q.toLowerCase()) || v.brand.toLowerCase().includes(q.toLowerCase()) ||
+        v.trim.toLowerCase().includes(q.toLowerCase())
+      );
+      document.getElementById('inv-tbody').innerHTML = veh.map(v => `
+    <tr onclick="openDetail('${v.ord}')">
+      <td><code style="font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--surface);padding:2px 6px;border-radius:4px;color:var(--muted)">${v.ord}</code></td>
+      <td>${coBadge(v.brand)}</td>
+      <td><strong style="font-size:12px">${v.year} ${v.model}</strong><br><span style="font-size:10px;color:var(--muted)">${v.trim} · ${v.series}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${v.engine}</td>
+      <td style="font-size:11px">${v.ext_color}</td>
+      <td style="font-weight:600;font-size:12px">${v.msrp}</td>
+      <td><span class="badge ${STATUS_BADGE[v.order_status] || ''}">${v.order_status}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${v.eta || '—'}</td>
+      <td style="font-size:11px">${v.dealer_name}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openDetail('${v.ord}')">Details</button></td>
+    </tr>
+  `).join('');
+      if (!veh.length) document.getElementById('inv-tbody').innerHTML = '<tr><td colspan="10" style="text-align:center;padding:36px;color:var(--muted)">No vehicles match.</td></tr>';
+    }
+
+    function setFilter(f, btn) {
+      invFilter = f;
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderInventory();
+    }
+
+    // ══════════════════════════════════════════════
+    // DETAIL OVERLAY
+    // ══════════════════════════════════════════════
+    function openDetail(ord) {
+      const v = allVehicles.find(x => x.ord === ord);
+      if (!v) return;
+      const br = BRANDS[v.brand] || { bg: 'rgba(255,255,255,.1)', text: '#fff' };
+      const bc = STATUS_BADGE[v.order_status] || '';
+      document.getElementById('dpanel').innerHTML = `
+    <div style="position:relative">
+      <button class="dp-close" onclick="closeOverlay()">&times;</button>
+      <div class="dp-hero">
+        <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="co-badge" style="background:${br.bg};color:${br.text}">${v.brand}</span>
+          <span class="badge ${bc}">${v.order_status}</span>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--text);margin-bottom:4px">${v.year} ${v.brand} ${v.model}</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:8px">${v.trim} — ${v.series}</div>
+        <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--subtle)">${v.ord}</code>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+          <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--accent)">${v.msrp}</span>
+          <div style="text-align:right">
+            <div style="font-size:12px;color:var(--muted)">ETA: ${v.eta || 'TBD'}</div>
+            <button class="btn btn-ghost btn-sm" style="font-size:9px;padding:2px 6px;margin-top:4px" onclick="triggerHealing('${v.ord}')">🔄 Refresh All Phases</button>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="pbar" style="height:6px"><div class="pfill" style="width:${v.stage_pct}%"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--muted)">
+            <span>${v.stage}</span><span>${v.stage_pct}%</span>
+          </div>
+        </div>
+      </div>
+      <div class="dp-body">
+        <div class="dp-sec">
+          <div class="dp-sec-title">Vehicle</div>
+          ${dr('Year / Make', v.year + ' ' + v.brand)}${dr('Model', v.model)}${dr('Trim', v.trim)}${dr('Series', v.series)}${dr('Fuel', v.fuel)}${dr('Drive', v.drive)}
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Powertrain</div>
+          ${dr('Engine', v.engine)}${dr('Transmission', v.trans)}${dr('Fuel Type', v.fuel)}
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Order & Dealer</div>
+          ${dr('Dealer', v.dealer_name)}${dr('Dealer Code', v.dealer_code)}
+          ${dr('Order Date', v.order_date)}${dr('Production', v.prod_date || 'TBD')}
+          ${dr('ETA', v.eta)}
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Manufacturing</div>
+          ${dr('Plant', v.plant_city + ', ' + v.plant_state)}${dr('Plant Code', v.plant_code)}${dr('Manufacturer', v.manufacturer)}
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Colors</div>
+          ${dr('Exterior', v.ext_color)}${dr('Interior', v.int_color)}
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Order Phase Timeline</div>
+          <div class="ph-cards-wrap" style="margin:0 -20px">${buildPhaseCards(v)}</div>
+        </div>
+        <div class="dp-sec">
+          <div class="dp-sec-title">Options & Packages</div>
+          <div class="opts-wrap">${v.options.map(o => `<span class="otag">${o}</span>`).join('')}</div>
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn btn-primary" style="width:100%" onclick="fillAndSearch('${v.ord}');showView('search',document.querySelectorAll('.ntab')[1]);closeOverlay()">Open in ORD- Search</button>
+        </div>
+      </div>
+    </div>`;
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function dr(k, v) { return `<div class="dp-row"><span class="k">${k}</span><span class="v">${v || '—'}</span></div>` }
+
+    function closeOverlay(e) {
+      if (!e || e.target === document.getElementById('overlay')) document.getElementById('overlay').classList.remove('open');
+    }
+
+    // ══════════════════════════════════════════════
+    // ORDER FORM
+    // ══════════════════════════════════════════════
+    function updateModels() {
+      const brand = document.getElementById('o-brand').value;
+      const models = BRAND_MODELS[brand] || ['Sedan', 'SUV', 'Pickup', 'Coupe'];
+      document.getElementById('o-model').innerHTML = models.map(m => `<option>${m}</option>`).join('');
+      updateTrimsForm();
+    }
+
+    function updateTrimsForm() {
+      const brand = document.getElementById('o-brand').value;
+      const model = document.getElementById('o-model').value;
+      const brandTrims = BRAND_TRIMS[brand] || BRAND_TRIMS.default;
+      const trims = brandTrims[model] || brandTrims.default || ['Base', 'Premium', 'Sport'];
+      document.getElementById('o-trim').innerHTML = trims.map(t => `<option>${t}</option>`).join('');
+      updateOrderSummary();
+    }
+
+    function updateOrderSummary() {
+      if (!document.getElementById('o-brand')) return;
+      const g = id => (document.getElementById(id) || { value: '' }).value;
+      const brand = g('o-brand'), model = g('o-model'), trim = g('o-trim'), year = g('o-year');
+      const engine = g('o-engine'), color = g('o-color'), fuel = g('o-fuel');
+      const tech = g('o-tech'), comfort = g('o-comfort'), perf = g('o-perf');
+
+      const baseMSRP = { Ford: 38000, Toyota: 28000, BMW: 45000, 'Mercedes-Benz': 55000, Honda: 26000, Tesla: 42000, Audi: 48000, Chevrolet: 35000, Hyundai: 25000, Nissan: 27000, Volkswagen: 28000, Lexus: 42000 };
+      let base = baseMSRP[brand] || 32000;
+      const premiumTrims = ['GT', 'GT Premium', 'M3', 'M5', 'AMG', 'NISMO', 'RS', 'Lariat', 'King Ranch', 'Platinum', 'TRD Pro', 'Limited'];
+      if (premiumTrims.some(t => trim.includes(t))) base += 12000;
+      if (engine.includes('Electric') || fuel === 'Electric') base += 8000;
+      if (engine.includes('V8') || engine.includes('Biturbo')) base += 6000;
+      if (tech !== 'None') base += 2200;
+      if (comfort !== 'None') base += 1800;
+      if (perf !== 'None') base += 2000;
+      const dest = 1695, total = base + dest;
+
+      document.getElementById('ord-summary').innerHTML = `
+    <div class="osum-title">Order Summary</div>
+    ${or('Vehicle', year + ' ' + brand + ' ' + model + ' ' + trim)}
+    ${or('Engine', engine)}${or('Exterior Color', color)}${or('Fuel Type', fuel)}
+    ${or('Technology', tech)}${or('Comfort', comfort)}${or('Performance', perf)}
+    ${or('Base Price', '$' + base.toLocaleString())}
+    ${or('Destination', '$' + dest.toLocaleString())}
+    ${or('Total MSRP', '$' + total.toLocaleString())}
+  `;
+    }
+
+    function or(k, v) {
+      const isTot = k === 'Total MSRP';
+      return `<div class="orow"${isTot ? ' style="font-weight:700;font-size:15px;color:var(--text);padding-top:10px"' : ''}><span>${k}</span><span>${v}</span></div>`;
+    }
+
+    function submitOrder() {
+      const g = id => (document.getElementById(id) || { value: '' }).value;
+      const oid = 'AV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 4).toUpperCase();
+      const fakeVin = generateORD(g('o-brand'));
+
+      const newV = {
+        ord: fakeVin, brand: g('o-brand'), order_status: 'ORDER RECEIVED', year: g('o-year'),
+        model: g('o-model'), trim: g('o-trim'), series: g('o-series'), engine: g('o-engine'),
+        fuel: g('o-fuel'), drive: g('o-drive'), trans: g('o-trans'), doors: '4',
+        manufacturer: g('o-brand') + ' Motor Company',
+        plant_city: 'To Be Assigned', plant_state: '', plant_code: 'TBD',
+        ext_color: g('o-color'), int_color: g('o-int'),
+        msrp: 'Pending', eta: 'TBD',
+        dealer_name: currentUser.dealerName, dealer_code: currentUser.dealerCode,
+        order_date: new Date().toISOString().slice(0, 10), prod_date: null,
+        stage: 'Order Received — Awaiting Production Assignment', stage_pct: 10,
+        options: [g('o-tech'), g('o-comfort'), g('o-perf')].filter(p => p && p !== 'None'),
+      };
+      allVehicles.unshift(newV);
+      renderDashboard(); renderInventory(); renderQuickVins();
+
+      document.getElementById('suc-oid').textContent = oid;
+      document.getElementById('order-form-wrap').style.display = 'none';
+      document.getElementById('order-success').classList.add('show');
+    }
+
+    function generateORD(brand) {
+      const prefix = "ORD";
+      const chars = '0123456789';
+      let ord = prefix;
+      while (ord.length < 7) ord += chars[Math.floor(Math.random() * chars.length)];
+      return ord;
+    }
+
+    function anotherOrder() {
+      document.getElementById('order-form-wrap').style.display = 'block';
+      document.getElementById('order-success').classList.remove('show');
+      resetOrder();
+    }
+
+    function resetOrder() {
+      ['o-brand', 'o-year', 'o-series', 'o-engine', 'o-trans', 'o-drive', 'o-fuel', 'o-color', 'o-int', 'o-tech', 'o-comfort', 'o-perf', 'o-priority'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.selectedIndex = 0;
+      });
+      document.getElementById('o-notes').value = '';
+      updateModels();
+    }
+
+    // ══════════════════════════════════════════════
+    // KEYBOARD
+    // ══════════════════════════════════════════════
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        if (document.getElementById('page-signup').classList.contains('active')) doSignup();
+        else if (document.getElementById('page-login').classList.contains('active')) doLogin();
+      }
+      if (e.key === 'Escape') document.getElementById('overlay').classList.remove('open');
+    });
+
+    // attach order form listeners
+    document.addEventListener('change', e => {
+      if (e.target.closest('#view-order')) updateOrderSummary();
+    });
+
+    // ══════════════════════════════════════════════
+    // AUTO-RESTORE SESSION
+    // ══════════════════════════════════════════════
+    window.addEventListener('DOMContentLoaded', () => {
+      initBrandLogos();
+
+      // Initialize with demo user if empty
+      let users = getUsers();
+      if (Object.keys(users).length === 0) {
+        users[DEMO_USER.username] = DEMO_USER;
+        saveUsers(users);
+      }
+
+      renderQuickLogins();
+
+      const saved = getSession();
+      if (saved) {
+        // verify user still exists in storage
+        const users = getUsers();
+        const username = saved.username ? saved.username.toLowerCase() : '';
+        if (users[username] && users[username].password === saved.password) {
+          currentUser = users[username];
+          launchApp();
+        } else {
+          clearSession();
+        }
+      }
+    });
+
+
+    // ═══════════════════════════════════════════════════════
+    // CRAWLER SUPPORT LAYER — Machine-Readable API
+    // ═══════════════════════════════════════════════════════
+
+    function setApiBlob(ord) {
+      const v = allVehicles.find(x => x.ord === ord);
+      if (!v) return;
+      const payload = {
+        ord: v.ord, brand: v.brand, model: v.model, year: v.year, trim: v.trim,
+        series: v.series, engine: v.engine, fuel: v.fuel, drive: v.drive, trans: v.trans,
+        manufacturer: v.manufacturer, plant_city: v.plant_city, plant_state: v.plant_state,
+        plant_code: v.plant_code, ext_color: v.ext_color, int_color: v.int_color,
+        order_status: v.order_status, eta: v.eta, msrp: v.msrp,
+        dealer_name: v.dealer_name, dealer_code: v.dealer_code,
+        order_date: v.order_date, prod_date: v.prod_date,
+        stage: v.stage, stage_pct: v.stage_pct, options: v.options,
+        _portal: 'AutoVault', _version: '2.0', _ts: new Date().toISOString()
+      };
+      let el = document.getElementById('autovault-api');
+      if (!el) { el = document.createElement('script'); el.id = 'autovault-api'; el.type = 'application/json'; document.body.appendChild(el); }
+      el.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function updateMetaVins() {
+      const el = document.getElementById('meta-ords');
+      if (el) el.setAttribute('content', allVehicles.map(v => v.ord).join(','));
+    }
+
+    // Patch doSearch to also set the API blob
+    const _origSearch = doSearch;
+    doSearch = function () {
+      _origSearch();
+      const raw = (document.getElementById('vin-inp') || {}).value || '';
+      if (raw.length === 7) setApiBlob(raw.toUpperCase());
+    };
+
+    // Patch launchApp
+    const _origLaunch = launchApp;
+    launchApp = function () {
+      _origLaunch();
+      updateMetaVins();
+      renderCrawlerTable();
+    };
+
+    // ─────────────────────────────────────────────────
+    // Crawler Batch Table
+    // ─────────────────────────────────────────────────
+    function renderCrawlerTable() {
+      const tb = document.getElementById('cr-tbody');
+      if (!tb) return;
+      tb.innerHTML = allVehicles.map(v => {
+        const bc = STATUS_BADGE[v.order_status] || '';
+        return `<tr>
+      <td><code style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent2)">${v.vin}</code></td>
+      <td>${coBadge(v.brand)}</td>
+      <td><strong style="font-size:12px">${v.year} ${v.model}</strong><br><span style="font-size:10px;color:var(--muted)">${v.trim}</span></td>
+      <td><span class="badge ${bc}">${v.order_status}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${v.eta || '—'}</td>
+      <td>
+        <div class="pbar" style="width:70px"><div class="pfill" style="width:${v.stage_pct}%"></div></div>
+        <span style="font-size:9px;color:var(--muted)">${v.stage_pct}%</span>
+      </td>
+      <td style="font-size:11px">${v.dealer_name}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="runCrawl('${v.ord}')">Crawl</button>
+        <button class="btn btn-ghost btn-sm" onclick="fillAndSearch('${v.ord}');showView('search',document.querySelectorAll('.ntab')[1])">Search</button>
+      </td>
+    </tr>`;
+      }).join('');
+    }
+
+    // ─────────────────────────────────────────────────
+    // Crawl Simulation
+    // ─────────────────────────────────────────────────
+    let _crawlRunning = false;
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    function crLog(msg, t = 'i') {
+      const el = document.getElementById('cr-log');
+      if (!el) return;
+      const ts = new Date().toTimeString().slice(0, 8);
+      const cls = { i: 'li', o: 'lo', w: 'lw', e: 'le' }[t] || 'li';
+      el.innerHTML += `\n<span class="${cls}">[${ts}] ${msg}</span>`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function setD(id, state) {
+      const d = document.getElementById('d-' + id);
+      const t = document.getElementById('t-' + id);
+      if (d) d.className = 'st-dot2 ' + state;
+      if (t) t.textContent = new Date().toTimeString().slice(0, 8);
+    }
+
+    async function runCrawl(ord) {
+      if (_crawlRunning) { crLog('⚠ Crawl already running — wait for completion', 'w'); return; }
+      _crawlRunning = true;
+
+      showView('crawler', document.getElementById('crawler-tab'));
+      document.getElementById('cr-result').style.display = 'none';
+      document.getElementById('cr-log').innerHTML = '';
+
+      // Reset dots
+      ['auth', 'nav', 'ext', 'gen', 'vis', 'db'].forEach(id => {
+        setD(id, 'wait');
+        const t = document.getElementById('t-' + id); if (t) t.textContent = '—';
+      });
+
+      _showIndicator(ord);
+      crLog(`Starting REAL crawl for ORD-: ${ord}`, 'i');
+
+      try {
+        setD('auth', 'curr');
+        crLog('Requesting crawler execution from backend...', 'i');
+
+        const response = await fetch(`/crawl?vin=${vin}`);
+        const data = await response.json();
+
+        if (data.status === 'error') {
+          crLog('Crawler Error: ' + data.error, 'e');
+          setD('auth', 'wait');
+          _hideIndicator();
+          _crawlRunning = false;
+          return;
+        }
+
+        // Successfully crawled
+        setD('auth', 'done');
+        setD('nav', 'done');
+        setD('ext', 'done');
+        crLog('Layer 1: Automation & Extraction complete ✓', 'o');
+
+        setD('gen', 'done');
+        crLog(`Layer 2: GenAI (${data.extraction_method}) complete ✓`, 'o');
+
+        if (data.extraction_method === 'vision') {
+          setD('vis', 'done');
+          crLog('Layer 3: Vision fallback used ✓', 'o');
+        } else {
+          document.getElementById('d-vis').className = 'st-dot2 done';
+          crLog('Layer 3: Vision skipped ✓', 'o');
+        }
+
+        setD('db', 'done');
+        crLog('Layer 4: Database Synchronization complete ✓', 'o');
+
+        // Find the original vehicle object to update it in memory if needed
+        const vIdx = allVehicles.findIndex(x => x.vin === vin);
+        const resultVeh = {
+          ... (vIdx >= 0 ? allVehicles[vIdx] : {}),
+          vin: data.vin,
+          order_status: data.order_status,
+          eta: data.eta,
+          dealer_name: data.dealer_name,
+          dealer_code: data.dealer_code,
+          msrp: data.vehicle_details.msrp || 'Pending',
+          stage: data.vehicle_details.stage || 'Updated',
+          stage_pct: data.vehicle_details.stage_pct || 50,
+          options: data.part_numbers || []
+        };
+
+        _showResult(resultVeh, data.extraction_confidence, data.order_id || 'LOCAL-DB');
+        setApiBlob(vin);
+
+        crLog(`────────────────────────────────`, 'i');
+        crLog(`Crawl complete for ${vin} ✓`, 'o');
+
+      } catch (err) {
+        crLog('Backend Connection Error: ' + err.message, 'e');
+      } finally {
+        _hideIndicator();
+        _crawlRunning = false;
+      }
+    }
+
+    function simulateCrawl() {
+      const vins = allVehicles.map(v => v.vin);
+      runCrawl(vins[Math.floor(Math.random() * vins.length)]);
+    }
+
+    function _showResult(v, conf, oid) {
+      document.getElementById('cr-result').style.display = 'block';
+      document.getElementById('cr-veh-title').textContent = `${v.year} ${v.brand} ${v.model} ${v.trim}`;
+      document.getElementById('rf-vin').textContent = v.vin;
+      document.getElementById('rf-status').textContent = v.order_status;
+      document.getElementById('rf-eta').textContent = v.eta || 'TBD';
+      document.getElementById('rf-msrp').textContent = v.msrp;
+      document.getElementById('rf-stage').textContent = v.stage_pct + '% — ' + v.stage;
+      document.getElementById('rf-dealer').textContent = v.dealer_name;
+      document.getElementById('rf-dcode').textContent = v.dealer_code;
+      document.getElementById('rf-plant').textContent = v.plant_city + ', ' + v.plant_state;
+      document.getElementById('rf-odate').textContent = v.order_date || '—';
+      document.getElementById('rf-pdate').textContent = v.prod_date || 'TBD';
+      document.getElementById('rf-method').textContent = 'bedrock_api';
+      document.getElementById('rf-provider').textContent = 'Claude 3.7 Sonnet';
+      document.getElementById('rf-dbid').textContent = oid;
+      document.getElementById('rf-ts').textContent = new Date().toLocaleTimeString();
+      document.getElementById('rf-dur').textContent = (2.8 + Math.random() * 2.5).toFixed(1) + 's';
+
+      const cmap = { high: { l: 'HIGH', p: '96%', cls: 'ch', c: 'var(--green)' }, medium: { l: 'MED', p: '70%', cls: 'cm', c: '#f59e0b' }, low: { l: 'LOW', p: '30%', cls: 'cl-c', c: 'var(--red)' } };
+      const cm = cmap[conf] || cmap.high;
+      document.getElementById('cr-conf-val').textContent = cm.l;
+      document.getElementById('cr-conf-val').style.color = cm.c;
+      const bar = document.getElementById('cr-conf-bar');
+      bar.style.width = cm.p;
+      bar.className = 'conf-fill ' + cm.cls;
+
+      document.getElementById('rf-opts').innerHTML = (v.options || []).map(o => `<span class="otag">${o}</span>`).join('');
+
+      const raw = {
+        vin: v.vin, oem: 'autovault', order_status: v.order_status, eta: v.eta,
+        dealer_name: v.dealer_name, dealer_code: v.dealer_code, part_numbers: v.options,
+        extraction_confidence: conf, extraction_method: 'bedrock_api',
+        vehicle_details: {
+          year: v.year, brand: v.brand, model: v.model, trim: v.trim, engine: v.engine,
+          msrp: v.msrp, ext_color: v.ext_color, int_color: v.int_color,
+          plant: v.plant_city + ', ' + v.plant_state, stage: v.stage, stage_pct: v.stage_pct
+        },
+        extracted_at: new Date().toISOString()
+      };
+      document.getElementById('cr-raw').textContent = JSON.stringify(raw, null, 2);
+    }
+
+    function toggleRaw() {
+      const el = document.getElementById('cr-raw');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function exportJSON() {
+      const data = allVehicles.map(v => ({
+        vin: v.vin, brand: v.brand, model: v.model, year: v.year, trim: v.trim,
+        order_status: v.order_status, eta: v.eta, dealer_name: v.dealer_name,
+        dealer_code: v.dealer_code, msrp: v.msrp, stage_pct: v.stage_pct,
+        options: v.options, engine: v.engine, plant_city: v.plant_city,
+        plant_state: v.plant_state, manufacturer: v.manufacturer
+      }));
+      const b = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'autovault_inventory_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    }
+
+    function toggleDocs() {
+      const el = document.getElementById('cr-docs');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      if (el.style.display === 'block') {
+        const v = allVehicles[0];
+        const ex = { vin: v.vin, order_status: v.order_status, eta: v.eta, dealer_name: v.dealer_name, dealer_code: v.dealer_code, msrp: v.msrp, stage_pct: v.stage_pct };
+        document.getElementById('docs-api').textContent = '// Read from: document.getElementById(\'autovault-api\').textContent\n' + JSON.stringify(ex, null, 2);
+      }
+    }
+
+    function _showIndicator(vin) {
+      let el = document.getElementById('_crawlind');
+      if (!el) { el = document.createElement('div'); el.id = '_crawlind'; el.className = 'crawl-indicator'; document.body.appendChild(el); }
+      el.innerHTML = `<div class="crawl-dot scanning"></div><span>Crawling <strong>${vin.slice(0, 8)}…</strong></span>`;
+      setTimeout(() => el.classList.add('visible'), 50);
+    }
+
+    function _hideIndicator() {
+      const el = document.getElementById('_crawlind');
+      if (el) el.classList.remove('visible');
+    }
+
+
+  </script>
+</body>
+
+</html>
